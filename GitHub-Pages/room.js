@@ -1,6 +1,7 @@
 'use strict';
 // 仅允许受信任的服务端接收玩家身份，不从邀请链接读取服务器地址。
-const publicServer = location.hostname.endsWith('.workers.dev') ? 'wss://'+location.host :
+const publicServer = location.hostname==='stargrid-duel-rooms.pages.dev' ? 'wss://'+location.host :
+  location.hostname.endsWith('.workers.dev') ? 'wss://'+location.host :
   location.origin==='https://fengchenqwq.github.io' ? 'wss://stargrid-duel.stargrid-duel.workers.dev' : '';
 const roomHost = ['localhost','127.0.0.1'].includes(location.hostname) ? 'ws://'+location.host : publicServer;
 // 只有正式站使用受信任的备用入口。邀请链接和本地存储都不能指定服务器地址。
