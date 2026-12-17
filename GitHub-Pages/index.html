@@ -67,7 +67,11 @@ main{display:grid;grid-template-columns:var(--side) var(--size) var(--side);gap:
 #board .cell.secret .badge{left:50%;transform:translateX(-50%);top:7%;background:#582988;border:1px solid #f5d4ff;font-size:clamp(10px,13cqw,17px);white-space:nowrap;z-index:2;padding:1% 6%;box-shadow:0 2px 6px #08041fcc}
 #board .cell.secret .backmark{font-size:clamp(14px,18cqw,24px);background:radial-gradient(#8749ab99,transparent 77%)}
 #board .cell.secret.hit{outline-color:#ff7d70}#board .cell.secret.exchange{outline-color:#ffda87}
-</style><link rel="stylesheet" href="room.css?v=112"></head><body class="home"><div id="fx" aria-hidden="true"></div><section id="lobby" aria-label="主菜单"><div class="seal"></div><div class="moon"></div><div id="motes"></div><div class="hero a" id="frost"></div><div class="hero b" id="ember"></div><div id="crest"><div class="chapter">全域布阵</div><h2>星契棋阵</h2><p>月蚀将至，十六格间定胜负</p><button id="solo">人机对决</button><button id="friends">好友对战</button><button id="duo">同屏双人</button><button id="buildDeck">战术组牌</button><div id="menuTools"><button id="openBook">星契绘卷</button><button id="demo">战斗预演</button><button id="menuSound">音效关</button><button id="how">玩法</button></div></div></section>
+.cell .condition{position:absolute;bottom:20%;left:4%;width:92%;padding:2px 0;font-size:clamp(9px,10cqw,14px);background:#371155ee;border:1px solid #ffaeef;color:#fff3ce;z-index:3;line-height:1.2;pointer-events:none;border-radius:3px}
+#room .lords button{min-width:0;flex:1;padding-inline:2px}#room .lords small{white-space:normal}
+#album.paradise{width:min(940px,94vw);height:min(84svh,830px);color:#f8e9cf;background:radial-gradient(ellipse at top left,#3d2352,#121327 60%);border:1px solid #a48260;overflow:hidden;padding:18px;box-sizing:border-box}
+#album.paradise[open]{display:flex;flex-direction:column}#album.paradise .topline{display:flex;justify-content:space-between;align-items:center;flex:none}#album.paradise .paradiseBody{min-height:0;overflow:auto;text-align:left;padding:4px 8px 18px}#album.paradise .royal{display:flex;align-items:center;gap:16px}#album.paradise .royal svg{width:clamp(76px,17vw,140px);flex-shrink:0}#album.paradise h2{font-size:26px;margin:6px 0}#album.paradise p{margin:7px 0;line-height:1.6;font-size:14px;color:#e6dfeb}#album.paradise .filters{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:#211c35;padding:10px 0;z-index:1}#album.paradise .filters input,#album.paradise select{background:#151126;color:#ffeabc;border:1px solid #946c90;padding:9px;border-radius:5px;min-width:0}#album.paradise input{flex:1}#album.paradise output{font-size:13px;white-space:nowrap}#album.paradise .atlas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px;margin-top:12px}#album.paradise article{background:#18182dbb;border-left:2px solid #bf90db;padding:12px}#album.paradise h3{font-size:18px;margin:5px 0}#album.paradise small{color:#e0bde3}
+</style><link rel="stylesheet" href="room.css?v=112"></head><body class="home"><div id="fx" aria-hidden="true"></div><section id="lobby" aria-label="主菜单"><div class="seal"></div><div class="moon"></div><div id="motes"></div><div class="hero a" id="frost"></div><div class="hero b" id="ember"></div><div id="crest"><div class="chapter">全域布阵</div><h2>星契棋阵</h2><p>月蚀将至，十六格间定胜负</p><button id="solo">人机对决</button><button id="friends">好友对战</button><button id="duo">同屏双人</button><button id="buildDeck">战术组牌</button><div id="menuTools"><button id="openBook">星契绘卷</button><button id="lostBook">失乐园</button><button id="demo">战斗预演</button><button id="menuSound">音效关</button><button id="how">玩法</button></div></div></section>
 <canvas id="sky" aria-hidden="true"></canvas><header><h1><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="30" cy="30" r="21"/><path d="M30 1 38 22 59 30 38 38 30 59 22 38 1 30 22 22Z M11 11 30 18 49 11 42 30 49 49 30 42 11 49 18 30Z"/><path d="m30 9 4 17 15 4-15 4-4 17-4-17-15-4 15-4Z" fill="currentColor"/></svg>星契棋阵</h1><div id="turn" aria-live="polite"></div><nav class="tools"><button id="journal" aria-label="战报" title="战报"></button><button id="sound" aria-label="音效"></button><button id="guide" aria-label="玩法说明"></button><button id="restart" aria-label="新对局"></button></nav></header>
 <main><section class="rail" id="seats"></section><section id="board" aria-label="四乘四战场"></section><aside class="rail right"><div class="panel readout"><div class="heading" id="detail"></div><p class="hint" id="hint" aria-live="polite"></p><div id="commands"></div><div class="rule">✦</div><div class="heading" id="record"></div><div id="log" tabindex="0"></div></div><div class="turnActions"><button type="button" id="paidDraw" hidden>抽 1 张 · 2 星能</button><button id="end"></button></div></aside></main><section id="tray" aria-label="手牌"></section><dialog id="forge" aria-label="战术组牌"></dialog><dialog id="album" aria-label="星契绘卷"></dialog><dialog id="modal"></dialog><dialog id="room" aria-label="好友对战"></dialog>
 <script>
@@ -87,8 +91,8 @@ function night(){
 night();addEventListener('resize',night);
 // 每块星兽纹章由左右对称的宝石切面组成。
 const creatures=[
- ['霜狼王',0,0,20,'星盾','消耗 2 星能，为自己或正交相邻的明置友军抵挡下一次伤害中的 1 点。','8af3ff 328acc 194074 e9ffff','wolf'],
- ['烬龙王',0,0,20,'焰击','消耗 3 星能，对横纵合计两步内的明置敌方英雄造成 2 点伤害，不触发还击。','ff9872 c44342 6b1839 fff1a1','dragon'],
+ ['霜狼王',0,0,20,'星盾','每回合一次，消耗 2 星能，为全场任意明置友方单位抵挡下一次伤害中的 1 点。','8af3ff 328acc 194074 e9ffff','wolf'],
+ ['烬龙王',0,0,20,'焰击','每回合一次，消耗 2 星能，对全场任意明置敌方英雄造成 2 点伤害，不触发还击。','ff9872 c44342 6b1839 fff1a1','dragon'],
  ['流火狐',2,2,2,'焰尾伏击','先对攻击者造成 1 点伤害。','ffc05b ef5d25 972143 fff4c4','fox',['速攻'],'被攻击揭开','ambush'],
  ['暮星鸮',3,2,3,'夜猎','远射击杀英雄后抽 1 张牌。','dbadff 9363e8 482486 fff5b2','owl',['远射'],'远射击杀','hunt'],
  ['春藤鹿',2,1,4,'回春','为己方君主恢复 2 点生命。','aaf99b 26a689 0e5160 fff1ad','deer',[],'登场','renew'],
@@ -108,7 +112,11 @@ const creatures=[
  ['踏雪貂',2,2,2,'雪迹','主动移动后若与己方君主正交相邻，自身获得星盾。被击退不触发。','c5f8ff 6283c5 2e4476 fffbe1','fox',['速攻'],'移动后','trail'],
  ['巡夜隼',2,2,3,'戒备','敌方从手牌明置召唤英雄时，自身获得星盾，不叠加。盖下和翻开不触发。','ffb28b ca543e 692443 fff0a4','raven',[],'敌方召唤','alert']
 ].map(([name,cost,atk,hp,skill,text,palette,shape,traits=[],trigger='主动',effect],id)=>({name,cost,atk,hp,skill,text,palette:palette.split(' ').map(x=>'#'+x),shape,id,spell:trigger==='施放',traits,trigger,effect,desc:id<2?text:(traits.length?traits.join('、')+' · ':'')+trigger+'「'+skill+'」：'+text}));
-const traitInfo={速攻:'明置后立即行动。盖下当回合休整，主动揭牌不重置行动。',远射:'隔一空格直线攻击免还击，贴身按近战结算。',隐匿:'明置或主动翻开后，敌方不能选为目标。仅在自身主动攻击时解除，移动、换位和回合切换均保留。',坚甲:'受普攻和还击减伤 1，最低 1；焰击减伤 1。',破甲:'伤害无视坚甲。',突进:'移动后主动攻击伤害 +1，还击不加成。',嘲讽:'正交相邻的敌方英雄普攻只能选相邻的嘲讽单位。',亡语:'阵亡时结算专属技能，盖牌被击杀也触发。'};
+// 君主使用独立编号，不改变原有手牌、配方和对局中英雄的编号。
+const lordIds=[0,1,-1];
+creatures[-1]={id:-1,name:'派翠西亚',cost:0,atk:0,hp:20,traits:[],skill:'异常状态',trigger:'主动',text:'每回合一次，消耗 2 星能。使任意明置单位（含双方君主）等概率陷入麻痹、睡眠、禁足或致盲，可叠加，持续两个回合。',palette:['#ffdd9f','#ba73ed','#45225e','#fff4eb']};
+creatures[-1].desc=creatures[-1].text;
+const traitInfo={速攻:'明置后立即行动。盖下当回合休整，主动揭牌不重置行动。',远射:'隔一空格直线攻击免还击，贴身按近战结算。',隐匿:'明置或主动翻开后，敌方不能选为目标。仅在自身主动攻击时解除，移动、换位和回合切换均保留。',坚甲:'受普攻和还击减伤 1，最低 1；焰击减伤 1。',破甲:'伤害无视坚甲。',突进:'移动后主动攻击伤害 +1，还击不加成。',嘲讽:'攻击范围内有可选嘲讽单位时，必须优先攻击嘲讽单位。',亡语:'阵亡时结算专属技能，盖牌被击杀也触发。'};
 const hasTrait=(u,key)=>!!u?.traits?.includes(key);
 const entryTip='明置或主动翻开触发；盖下或被攻击揭开不触发。';
 function beastLabel(t){return t.traits.length?t.traits.join('·'):t.spell?'法术':t.trigger}
@@ -144,6 +152,7 @@ function beast(id){
 }
 
 function lord(s,id){
+ if(s===-1)return '<svg viewBox="0 0 120 140" aria-label="派翠西亚" role="img"><path fill="#331748" stroke="#d59afa" stroke-width="3" d="M60 4 114 44 100 107 60 136 20 107 6 44Z"/><circle cx="60" cy="66" r="43" fill="#5e3186" stroke="#ffd89a"/><path fill="#ce9df5" d="M21 119 29 51Q60 3 91 51L99 119 74 102 60 121 46 102Z"/><path fill="#ffe0c9" d="M37 59 63 40 84 62 76 86 60 97 44 86Z"/><path fill="#47225c" d="m39 63 16 5-6 4zm42 0-16 5 6 4zM19 119l25-28 16 16 16-16 25 28-41 17z"/><path fill="#ffd589" d="M31 21 49 35 60 8 71 35 89 21 82 46 38 46ZM60 99l7 11-7 13-7-13Z"/><path fill="#ac3987" d="m60 24 6 12-6 9-6-9Z"/></svg>';
  const ice=!s,k=ice?'#192044':'#1e1024',skin=ice?'#ffe4d9':'#ffc6a0',shade=ice?'#eaaca8':'#bf625a',hair=ice?'#bfdafb':'#58273c',hi=ice?'#fffdf7':'#a84449',mid=ice?'#739ed1':'#32182d',dark=ice?'#354c86':'#120e21',light=ice?'#79ffff':'#ffb13b',gem=ice?'#0b87c8':'#bf1732',gold='#fbd992';
  const p=(f,d,st='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+st+'" stroke-width="'+w+'" stroke-linejoin="round"/>',pair=x=>x+'<g transform="translate(300 0) scale(-1 1)">'+x+'</g>',dot=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',grad=(n,a,b)=>'<linearGradient id="'+id+n+'" x2=".25" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>',paint=x=>'url(#'+id+x+')';
  let b='<defs>'+grad('h',hi,hair)+grad('s',shade,skin)+grad('m','#fff5c1','#aa612c')+grad('c',ice?'#278da6':'#ad2b32',k)+'</defs>';
@@ -209,7 +218,7 @@ const dist=(a,b)=>Math.abs(a%4-b%4)+Math.abs((a>>2)-(b>>2));
 const coord=i=>'ABCD'[i%4]+(4-(i>>2));
 
 // V0.2：每张手牌以独立实例编号参与洗牌、换牌与行动校验。
-const RULE={limit:6,covers:2,shield:2,flame:3,storm:11,max:10,flip:1,draw:2};
+const RULE={limit:6,covers:2,lordCost:2,shield:2,flame:2,curse:2,storm:11,max:10,flip:1,draw:2};
 // 后手奖励不进入可组牌池，实例号独立于双方普通牌与君主。
 const BONUS_UID=180,bonus={id:-2,name:'星能',cost:0,spell:true,traits:[],skill:'本回合 +1',desc:'本回合获得 1 点星能，最多 10 点。可留到以后使用。',palette:['#fff2b0','#e1ac49','#533878','#fffadf']};
 const pool=creatures.slice(2),card=uid=>uid===BONUS_UID?bonus:pool[uid%pool.length];
@@ -230,9 +239,9 @@ function fresh(mode,seed=crypto.getRandomValues(new Uint32Array(1))[0],first=(se
 let G;
 function note(t){G.log.unshift([G.side,t])}
 function chooseLord(s,id){
- if(G.phase!=='setup'||G.side!==s||![0,1].includes(id)||G.players[s].pos!==null)return false;
+ if(G.phase!=='setup'||G.side!==s||!lordIds.includes(id)||G.players[s].pos!==null)return false;
  const p=G.players[s];p.leader={...creatures[id],side:s,uid:200+s,moved:false,used:false};
- if(G.mode==='ai'&&s===0&&G.players[1].pos!==null){const ai=G.players[1];ai.leader={...creatures[1-id],side:1,uid:201,moved:false,used:false};G.grid[ai.pos]=ai.leader;G.history[0].lord=ai.leader.id}
+ if(G.mode==='ai'&&s===0&&G.players[1].pos!==null){const ai=G.players[1];ai.leader={...creatures[id===0?1:0],side:1,uid:201,moved:false,used:false};G.grid[ai.pos]=ai.leader;G.history[0].lord=ai.leader.id}
  return true;
 }
 function emptyCell(grid,pos){return Number.isInteger(pos)&&pos>=0&&pos<16&&!grid[pos]}
@@ -271,9 +280,9 @@ function range(grid,s,to,origin=leaderAt(grid,s)){
 }
 function canHit(u,i,j,grid){const d=dist(i,j);if(d===1)return true;if(d!==2)return false;if(u.effect==='diagonal')return Math.abs(i%4-j%4)===1;return hasTrait(u,'远射')&&(i%4===j%4||(i>>2)===(j>>2))&&!grid[(i+j)/2]}
 function charging(u){return hasTrait(u,'突进')&&u.moved&&!u.used}
-function flameDamage(t){return Math.max(0,2-(hasTrait(t,'坚甲')?1:0)-(t.shield?1:0))}
+function flameDamage(t){if(t.divine)return 0;return Math.max(0,2-(hasTrait(t,'坚甲')?1:0)-(t.shield?1:0))}
 function damage(u,v,active=false){
- if(u.atk<=0)return 0;
+ if(u.atk<=0||v.divine)return 0;
  const armor=hasTrait(v,'坚甲')&&!hasTrait(u,'破甲')?1:0;
  return Math.max(1,u.atk+(active&&hasTrait(u,'突进')&&u.moved?1:0)-armor)-(v.shield?1:0);
 }
@@ -287,8 +296,8 @@ function clash(i,j){
  const a=G.grid[i],b=G.grid[j],{outgoing,incoming,ranged}=exchange(a,b,i,j);if(hasTrait(a,'突进')&&a.moved)note('冰牙狼 · 突进 +1');
  // 先同时扣血，再移除阵亡者。还击不动用守方下回合的行动。
  a.hp-=incoming;b.hp-=outgoing;
- if(!ranged&&b.atk>0)a.shield=false;
- if(a.atk>0)b.shield=false;
+ if(!ranged&&b.atk>0){if(a.divine)a.divine=false;else a.shield=false}
+ if(a.atk>0){if(b.divine)b.divine=false;else b.shield=false}
  note(ranged?a.name+' 远射 → '+b.name+' −'+outgoing+'（无还击）':a.name+' −'+incoming+' ⇄ '+b.name+' −'+outgoing);
  const killed=b.hp<=0&&b.id>=2;
  hurt(a,incoming);hurt(b,outgoing);
@@ -301,13 +310,28 @@ function pushTo(home,j,a){
  const dest=j+Math.sign(j-home)*(home%4===j%4?4:1);
  return dest>=0&&dest<16&&dist(j,dest)===1&&!a[dest]?dest:-1;
 }
-const guards=(a,i)=>cells.filter(j=>hasTrait(a[j],'嘲讽')&&!a[j].hidden&&!a[j].stealth&&a[j].side!==a[i].side&&dist(i,j)===1);
+const guards=(a,i)=>cells.filter(j=>hasTrait(a[j],'嘲讽')&&!a[j].hidden&&!a[j].stealth&&a[j].side!==a[i].side&&canHit(a[i],i,j,a));
 const healing=u=>Math.min(3,creatures[u.id].hp-u.hp);
 function drawBlock(v){
  if(v.paidDrawUsed)return '本回合已抽';
  if(v.hand.length>=RULE.limit)return '手牌已满';
  if(!v.deckCount)return '牌库已空';
  return v.mana<RULE.draw?'星能不足':'';
+}
+const ailments=['麻痹','睡眠','禁足','致盲'];
+const impaired=(u,...names)=>u?.conditions?.some(c=>names.includes(c.name))||false;
+const mobile=u=>!u.moved&&!u.used&&!impaired(u,'麻痹','睡眠','禁足');
+const conditionLabel=u=>(u?.conditions||[]).map(c=>c.name+'·'+c.left).join(' / ');
+function afflict(target){
+ if(!target||target.hidden||target.traits?.includes('异常免疫'))return;
+ const name=ailments[crypto.getRandomValues(new Uint8Array(1))[0]%4];
+ (target.conditions??=[]).push({name,left:2});note(target.name+' · '+name+'（2 回合）');
+}
+// 每次换手结算一次；每一层独立倒计时。
+function expireConditions(){
+ for(const unit of G.grid)if(unit?.conditions?.length){
+  unit.conditions=unit.conditions.map(c=>({...c,left:c.left-1})).filter(c=>c.left>0);
+ }
 }
 function actions(v){
  const {s,grid:a,mana,hand,serial}=v,all=[];const add=(kind,from,to)=>all.push({kind,from,to,serial,s});const covers=a.filter(u=>u&&u.side===s&&u.hidden).length,home=leaderAt(a,s);
@@ -319,19 +343,24 @@ function actions(v){
  }continue}
  for(const j of cells)if(range(a,s,j,home)){add('play',-1-uid,j);if(covers<RULE.covers)add('cover',-1-uid,j)}}
  for(const i of cells){const u=a[i];if(!u||u.side!==s||u.used)continue;if(u.hidden&&mana>=RULE.flip)add('flip',i,i);
-  const forced=guards(a,i);for(const j of cells){const t=a[j],d=dist(i,j);if(!u.moved&&d===1){
+  const forced=guards(a,i);for(const j of cells){const t=a[j],d=dist(i,j);if(mobile(u)&&d===1){
    if(!t)add('move',i,j);
-   else if(t.side===s&&!t.moved&&!t.used)add('swap',i,j);
+   else if(t.side===s&&mobile(t))add('swap',i,j);
   }
   if(u.hidden)continue;
-  if((u.atk>0||u.id<2)&&t&&t.side!==s&&!t.stealth&&(!forced.length||forced.includes(j))&&canHit(u,i,j,a))add('attack',i,j);else if(u.id===1&&mana>=RULE.flame&&t&&t.side!==s&&!t.hidden&&!t.stealth&&t.id>=2&&d<=2)add('flame',i,j);else if(u.id===0&&mana>=RULE.shield&&t&&t.side===s&&!t.hidden&&!t.shield&&d<=1)add('shield',i,j)}
+  if(!impaired(u,'麻痹','睡眠','致盲')&&(u.atk>0||u.id<2)&&t&&t.side!==s&&!t.stealth&&(!forced.length||forced.includes(j))&&canHit(u,i,j,a))add('attack',i,j); 
+  if(u.id<2&&mana>=RULE.lordCost&&t&&!t.hidden&&(t.side===s||!t.stealth)){
+   if(u.id===1&&t.side!==s&&t.id>=2)add('flame',i,j);
+   if(u.id===0&&t.side===s&&!t.shield)add('shield',i,j);
+   if(u.id===-1)add('curse',i,j);
+  }} 
  }add('end',-200,-200);return all;
 }
 // 只在明确的战斗事件上结算技能。揭开暗牌本身不等于登场。
 function notifySide(side,event){
  for(const u of G.grid)if(u&&u.side===side&&u.hp>0&&!u.hidden&&u.trigger===event)triggerSkill(u,event);
 }
-function hurt(u,n){if(n>0&&u.hp>0&&!u.hidden)triggerSkill(u,'受伤')}
+function hurt(u,n){if(n>0&&impaired(u,'睡眠')){u.conditions=u.conditions.filter(c=>c.name!=='睡眠');note(u.name+' · 睡眠解除')}if(n>0&&u.hp>0&&!u.hidden)triggerSkill(u,'受伤')}
 function triggerSkill(u,event,ctx={}){
  if(!u||u.trigger!==event)return;
  const p=G.players[u.side],leader=p.leader;
@@ -348,20 +377,21 @@ function triggerSkill(u,event,ctx={}){
  case 'renew':case 'ember':{const n=Math.min(2,creatures[leader.id].hp-leader.hp);leader.hp+=n;log(n?'君主 +'+n:'君主生命已满');break}
  case 'draw':case 'hunt':log(draw(p)?'抽牌 +1':'手牌已满或牌库为空');break;
  case 'ward':case 'bastion':{const target=u.effect==='ward'?leader:u;log(target.name+(target.shield?'已有星盾':'获得星盾'));target.shield=true;break}
- case 'ambush':ctx.attacker.hp--;hurt(ctx.attacker,1);log(ctx.attacker.name+' −1');break;
+ case 'ambush':if(ctx.attacker.divine){ctx.attacker.divine=false;log('神盾抵挡');break}ctx.attacker.hp--;hurt(ctx.attacker,1);log(ctx.attacker.name+' −1');break;
  case 'thunder':if(p.mana<p.max){p.mana++;log('星能 +1')}else log('星能已满');break;
  case 'pursuit':if(u.hp>0&&u.hp<creatures[u.id].hp){u.hp++;log('自身 +1')}break;
  }
 }
-function arrive(u){u.stealth=hasTrait(u,'隐匿');triggerSkill(u,'登场')}
+function arrive(u){if(hasTrait(u,'神盾'))u.divine=true;u.stealth=hasTrait(u,'隐匿');triggerSkill(u,'登场')}
 function conclude(w){G.phase='over';G.winner=w;return true}
 function removeDead(i){const u=G.grid[i];if(!u||u.hp>0)return false;u.hp=0;G.grid[i]=null;note(u.name+' 阵亡');if(hasTrait(u,'亡语'))triggerSkill(u,'阵亡');if(u.id<2)return conclude(1-u.side);notifySide(u.side,'友军阵亡');return false}
 function advance(){
  notifySide(G.side,'回合结束');
+ expireConditions();
  for(const u of G.grid)if(u?.effect==='memory')u.memoryUsed=false;
  G.side=1-G.side;G.last=-1;
  if(G.side===G.first&&++G.round>=RULE.storm){const loss=G.round-RULE.storm+1;const hp=G.players.map(p=>p.leader.hp=Math.max(0,p.leader.hp-loss));note('星蚀 · 双方君主 −'+loss);
-  if(!hp[0]&&!hp[1]){const scores=[0,0];for(const u of G.grid)if(u&&u.id>=2){u.hidden=false;scores[u.side]+=u.hp}note('场面生命 · 蓝 '+scores[0]+' : '+scores[1]+' 赤');return conclude(scores[0]===scores[1]?2:scores[0]>scores[1]?0:1)}
+  if(!hp[0]&&!hp[1]){const scores=[0,0];for(const u of G.grid)if(u&&u.id>=2&&!u.hidden){scores[u.side]+=u.hp}note('场面生命 · 蓝 '+scores[0]+' : '+scores[1]+' 赤');return conclude(scores[0]===scores[1]?2:scores[0]>scores[1]?0:1)}
   if(!hp[0]||!hp[1])return conclude(hp[0]?0:1);
  }
  const p=G.players[G.side];p.paidDrawUsed=false;p.mana=p.max=Math.min(RULE.max,G.round);if(G.round>1)draw(p);
@@ -397,8 +427,9 @@ function resolve(m){
  }
  if(k==='flip'){p.mana-=RULE.flip;u.hidden=false;note('主动揭牌 · '+u.name+' −1 星能');arrive(u);return true}
  u.used=true;
- if(k==='flame'){const n=flameDamage(t);p.mana-=RULE.flame;t.shield=false;t.hp-=n;note(u.name+' 焰击 → '+t.name+' −'+n);hurt(t,n);removeDead(j);return true}
- if(k==='shield'){p.mana-=RULE.shield;t.shield=true;note(t.name+' 获得星盾');return true}
+ if(k==='curse'){p.mana-=RULE.lordCost;afflict(t);return true}
+ if(k==='flame'){const n=flameDamage(t);p.mana-=RULE.lordCost;if(t.divine)t.divine=false;else t.shield=false;t.hp-=n;note(u.name+' 焰击 → '+t.name+' −'+n);hurt(t,n);removeDead(j);return true}
+ if(k==='shield'){p.mana-=RULE.lordCost;t.shield=true;note(t.name+' 获得星盾');return true}
 
  u.stealth=false;if(t.hidden){t.hidden=false;note(coord(j)+' 揭牌 · '+t.name);triggerSkill(t,'被攻击揭开',{attacker:u});if(u.hp<=0){removeDead(i);return true}}
  clash(i,j);return true;
@@ -418,6 +449,7 @@ function decide(v,rng){
     score=extra.some(x=>x.kind==='draw'&&v.mana===RULE.draw-1||x.from<0&&x.kind!=='end'&&x.kind!=='draw'&&card(-1-x.from).cost===v.mana+1||x.kind==='flip'&&!v.mana||RULE[x.kind]===v.mana+1)?12:-1;
    }else if(k==='cast')score=u.id===12?(t.id<2&&t.hp<6?95:healing(t)*6+(t.id<2?6:t.atk)):dist(home,j)===1?25+t.atk:1;
   else if(k==='flame'){const n=flameDamage(t);score=n>=t.hp?105+t.atk:n?10+n*5+t.atk:-3}
+  else if(k==='curse')score=t.side===s?-100:12+t.atk*4;
   else if(k==='flip')score=55;
   else if(k!=='end'){
    const near=dist(j,enemy),risk=foes.reduce((n,f)=>n+(canHit(a[f],f,j,a)?a[f].atk:0),0),threat=foes.filter(f=>canHit(u,j,f,a)).length;
@@ -462,7 +494,7 @@ function drawBoard(v,opts){const pre=G.phase==='setup',home=leaderAt(v.grid,v.s)
  let css='cell '+(u?'unit '+team(u.side):'empty')+((i%4+(i>>2))%2?' alt':'')+(active?' pick':'')+(i===G.last?' last':'');
  if(deploy||m)css+=m?.kind==='attack'?' hit':' legal';if(deploy&&v.s)css+=' redDeploy';
  if(m?.kind==='swap')css+=' exchange';if(m?.kind==='boost')css+=' aim';
- if(m?.kind==='cast')css+=card(-1-selected).id===12?' aim':' fireAim';if(m?.kind==='shield')css+=' aim';if(m?.kind==='flame')css+=' fireAim';
+ if(m?.kind==='cast')css+=card(-1-selected).id===12?' aim':' fireAim';if(m?.kind==='curse')css+=' aim';if(m?.kind==='shield')css+=' aim';if(m?.kind==='flame')css+=' fireAim';
  const unknown=u?.hidden&&u.side!==v.s;
  const blocked=!pre&&!u&&selected<0&&!card(-1-selected).spell&&home>=0&&dist(home,i)===2&&!range(v.grid,v.s,i,home);
  if(blocked)css+=' cutOff';
@@ -475,6 +507,7 @@ function drawBoard(v,opts){const pre=G.phase==='setup',home=leaderAt(v.grid,v.s)
  if(u.stealth){label+=' 隐匿';face+='<span class="guardMark mist">隐匿</span>'}if(!u.hidden&&hasTrait(u,'嘲讽'))face+='<span class="guardMark">嘲讽</span>';
  if(m?.kind==='swap'||m?.kind==='boost'){const msg=m.kind==='swap'?'⇄ 换位':'星能 +1';label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
  if(m?.kind==='cast'){const msg=card(-1-selected).id===12?'治疗 +'+healing(u):'推至 '+coord(pushTo(home,i,v.grid));label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
+ if(u.conditions?.length||u.divine){const effects=[u.divine?'神盾':'',conditionLabel(u)].filter(Boolean).join(' / ');label+=' '+effects;face+='<span class="condition">'+effects+'</span>'}
  if(m?.kind==='flame'){const msg='焰击 −'+flameDamage(u);label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
  if(m?.kind==='attack'){const msg=prediction(v.grid[selected],u,selected,i);label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
  }}else if(deploy||m)face+='<span class="loc">'+coord(i)+'</span>';
@@ -500,7 +533,7 @@ function render(){
  tray.innerHTML=p.hand.map(uid=>{const t=card(uid);return '<button data-pos="'+(-1-uid)+'" class="card'+(selected===-1-uid?' pick':'')+(swaps.includes(uid)?' swap pick':'')+(!pre&&p.mana<t.cost?' dim':'')+'" style="--shade:'+t.palette[2]+';--tone:'+t.palette[1]+';--tilt:'+((p.hand.indexOf(uid)-(p.hand.length-1)/2)*2)+'deg;--rise:'+(Math.abs(p.hand.indexOf(uid)-(p.hand.length-1)/2)*2)+'px" title="'+t.name+' · '+t.desc+'" '+(cpu||over?'data-readonly="true"':'')+'>'+painting(t.id,'hand'+uid)+'<span class="cost">'+t.cost+'</span><strong>'+t.name+'</strong><small>'+beastLabel(t)+' · '+t.skill+'</small>'+(t===bonus?'':stats(t))+'</button>'}).join('')||'<span class="emptyhand">暂无手牌</span>';
  hint='点手牌召唤，点君主移动或释放'+p.leader.skill+'。击败敌方君主获胜。';
  if(net&&cpu&&!over){title=turnLabel();hint=!net.connected?'网络连接中断，正在尝试恢复。':!net.online[1-net.s]?'好友暂时离线，重连后可以继续。':pre?'等待好友放置君主。确认后双方都能看见落点。':G.log[0][1]}
- else if(pre){tray.insertAdjacentHTML('afterbegin',openingCard(p));title='君主出阵 · 换牌 '+swaps.length+'/3';hint=(spot!==null?coord(spot)+' 已布阵。':selected===LEADER_CARD?'全盘任选空格，确认后公开。':'点左侧君主牌，全盘任选空格。')+(p.leader.id===0?'星盾 · 2 星能，减伤 1。':'焰击 · 3 星能，伤害 2。')+' 换牌 '+swaps.length+'/3';buttons=net?'':cmd('frostKing','霜狼王',p.leader.id===0)+cmd('emberKing','烬龙王',p.leader.id===1);if(swaps.length)buttons+=cmd('reset','重选')}
+ else if(pre){tray.insertAdjacentHTML('afterbegin',openingCard(p));title='君主出阵 · 换牌 '+swaps.length+'/3';hint=(spot!==null?coord(spot)+' 已布阵。':selected===LEADER_CARD?'全盘任选空格，确认后公开。':'点左侧君主牌，全盘任选空格。')+(p.leader.skill+' · 2 星能，全场一次/回合。')+' 换牌 '+swaps.length+'/3';buttons=net?'':cmd('frostKing','霜狼王',p.leader.id===0)+cmd('emberKing','烬龙王',p.leader.id===1)+cmd('lostKing','派翠西亚',p.leader.id===-1);if(swaps.length)buttons+=cmd('reset','重选')}
  else if(over){title='对局结束';hint=resultName()+' · '+G.log[0][1]}
  else if(cpu){title='赤方行动';hint=G.log[0][1]}
  else if(selected!==null){const hand=selected<0,t=hand?card(-1-selected):v.grid[selected];
@@ -514,11 +547,12 @@ function render(){
  hint=t.name+' · '+(t.shield?'星盾生效。':'')+t.desc;
  if(mine&&t.hidden){buttons=cmd('flip','揭牌 · 1 星能',false,!picked.some(m=>m.kind==='flip'));hint=t.name+(t.used?' · 盖下当回合休整。':(t.moved?' · 已移动。':' · 可移动或与友军换位。')+(v.mana<1?'星能不足，无法揭牌。':'揭牌后可攻击。')+t.desc)}
  else if(mine&&t.used)hint=t.name+(t.entered&&!hasTrait(t,'速攻')?' · 本回合刚登场，下回合才能移动或攻击。':' · 本回合已行动。');
- else if(mine&&t.id<2){const skill=t.id===0?'shield':'flame',cost=RULE[skill],able=picked.some(m=>m.kind===skill);buttons=cmd('play','移动 / 攻击',kind==='play',!picked.some(m=>['move','swap','attack'].includes(m.kind)))+cmd(skill,t.skill+' '+cost,kind===skill,!able);hint=(t.moved?'已移动。':'')+(v.mana<cost?'星能不足，需要 '+cost+' 点。':!able?'范围内没有合法目标。':t.desc)}
+ else if(mine&&t.id<2){const skill=t.id===-1?'curse':t.id===0?'shield':'flame',cost=RULE.lordCost,able=picked.some(m=>m.kind===skill);buttons=cmd('play','移动 / 攻击',kind==='play',!picked.some(m=>['move','swap','attack'].includes(m.kind)))+cmd(skill,t.skill+' '+cost,kind===skill,!able);hint=(t.moved?'已移动。':'')+(v.mana<cost?'星能不足，需要 '+cost+' 点。':!able?'范围内没有合法目标。':t.desc)}
  else if(mine)hint=t.moved?(picked.length?(charging(t)?'突进生效 · 本次主动攻击伤害 +1。':'已移动，还可攻击一次。红框内显示双方预计损血。'):'已移动，射程内暂无敌人。'):hint+(picked.length?' 可先移动再攻击。':' 暂无目标。');
  if(mine&&t.id<2&&kind==='play'&&picked.some(m=>m.kind==='attack'))hint='可攻击相邻敌人。0 攻不造成伤害，仍会被还击。'+hint;
+ if(t.conditions?.length)hint=conditionLabel(t)+'　'+hint;
  if(t.stealth)hint='隐匿中，敌方无法指定。'+hint;
- if(mine&&(t.atk>0||t.id<2)&&!t.used&&!t.hidden&&guards(v.grid,selected).length)hint='受到嘲讽，普攻只能选择相邻的玄岩犀。'+(t.moved?'':'可先移动脱离。');
+ if(mine&&(t.atk>0||t.id<2)&&!t.used&&!t.hidden&&guards(v.grid,selected).length)hint='受到嘲讽，普攻必须优先选择攻击范围内的嘲讽单位。'+(t.moved?'':'可先移动脱离。');
  }}else if(moves.length===1)hint='本回合已无可用动作，可以结束回合。';
   if(kind==='play'&&picked.some(m=>m.kind==='swap'))hint='点 ⇄ 换位，双方均消耗移动机会。'+hint;
  }
@@ -536,7 +570,7 @@ function render(){
 }
 function curtain(){if(fieldInfo.matches(":popover-open"))fieldInfo.hidePopover();$('fx').replaceChildren();document.querySelectorAll('.float').forEach(x=>x.remove());clearPick();for(const name of ['board','tray','log','commands','seats','detail','hint','turn','end'])$(name).replaceChildren();$('modal').classList.add('shade');popup('交给'+sideName(G.side)+'玩家','<p>上位玩家的手牌已隐藏。请接手后再继续。</p>',[['准备好了',()=>{$('modal').classList.remove('shade');$('modal').replaceChildren();render()}]],true)}
 function transition(transfer,follow=null){clearPick();if(follow!==null&&!bot()&&G.phase==='battle')selected=follow;if(transfer&&G.mode==='local'&&G.phase!=='over'){curtain();return}render();if(G.phase==='over'){finish();return}if(bot())timer=setTimeout(aiTurn,620)}
-function lockSetup(){if(net)return sendRoom({type:'setup',swaps,pos:spot});const prev=G.side;if(!setup(G.side,swaps,spot))return;if(G.mode==='ai'&&G.phase==='setup'){chooseLord(1,1-G.players[0].leader.id);botSetup(1)}transition(prev!==G.side)}
+function lockSetup(){if(net)return sendRoom({type:'setup',swaps,pos:spot});const prev=G.side;if(!setup(G.side,swaps,spot))return;if(G.mode==='ai'&&G.phase==='setup'){chooseLord(1,G.players[0].leader.id===0?1:0);botSetup(1)}transition(prev!==G.side)}
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let playing=false,preview=false,epoch=0;
 const waitMs=t=>new Promise(r=>setTimeout(r,reduced.matches?0:t)),blueInk='#7afaff',redInk='#ff885b';
@@ -581,6 +615,7 @@ async function perform(m,next){
   pulse(q,'#ffe2a3');words(q,'#ffe2a3','抽牌 +1');chord([392,587]);await waitMs(250);
  }else if(k==='boost'){pulse(q,'#ffe2a3');words(q,'#ffe2a3','星能 +1');chord([392,523,784]);await waitMs(300)}
  else if(k==='flame'){words(p,'#ffc385','焰击');shot(p,q,'#ff8545');tone(240,62,.28,.08,'triangle');await waitMs(135);elemental(2,q);impact(j,b,flameDamage(b));if(!G.grid[j])at(j).style.opacity='0';await waitMs(310)}
+ else if(k==='curse'){shot(p,q,'#d79aff');pulse(q,'#da90ff');words(q,'#f1c2ff',G.grid[j].conditions?.at(-1)?.name||'免疫');await waitMs(300)}
  else if(k==='shield'){shot(p,q,'#c6f4ff');pulse(q,'#d8f6ff');words(q,'#d9ffff','星盾');chord([440,660,880]);await waitMs(250)}
  else {const hidden=k==='cover',unit=G.grid[j];pulse(q,hidden?'#d09bff':unit.palette[0]);if(!hidden)elemental(unit.id,q);words(q,hidden?'#eedbff':'#ffe0a2',hidden?'暗置':k==='flip'?'−1 星能 · '+unit.name:unit.name);chord(hidden?[196,293]:[392,587,784]);if(k==='flip')animateA(at(j),[{transform:'rotateY(0)'},{transform:'rotateY(90deg)'}],170);await waitMs(160);const heal=G.players[s].leader.hp-life;if(heal>0){const lp=center(leaderAt(G.grid,s));words(lp,'#aeffb0','+'+heal);pulse(lp,'#8effb4')}}
  }
@@ -619,7 +654,7 @@ function inspectField(i){
  const u=G.grid[i];if(!u)return;
  const hidden=u.hidden&&(net?.spectating||u.side!==viewer());
  const info=hidden?'<h3>未揭开的盖牌</h3><p>身份与技能尚未公开。</p>':
-  '<h3>'+u.name+'</h3><small>攻击 '+u.atk+'　生命 '+u.hp+(u.hidden?'　暗置':'')+(u.shield?'　星盾':'')+'</small>'+
+  '<h3>'+u.name+'</h3><small>攻击 '+u.atk+'　生命 '+u.hp+(u.hidden?'　暗置':'')+(u.shield?'　星盾':'')+(u.divine?'　神盾':'')+'</small>'+(u.conditions?.length?'<p>'+conditionLabel(u)+'</p>':'')+
   '<p><b>'+u.trigger+' · '+u.skill+'</b><br>'+u.text+'</p>'+
   (u.traits||[]).map(k=>'<p><b>'+k+'</b>　'+traitInfo[k]+'</p>').join('')+
   (u.trigger==='登场'?'<p><small>'+entryTip+'</small></p>':'');
@@ -635,7 +670,7 @@ function pick(i){if(playing||preview||$('modal').open)return;
  if(match){perform(match);return}
  selected=i===selected||i>=0&&!G.grid[i]?null:i;kind='play';chime(355);render();
 }
-function chooseCmd(c){if(waiting())return;if(c==='readCard'&&selected<0){showBook(card(-1-selected).id);return}if(playing||preview||!c||bot()||$('modal').open)return;if(c==='frostKing'||c==='emberKing'){if(chooseLord(G.side,c==='emberKing'?1:0)){selected=spot===null?LEADER_CARD:null;render();chime(526)}return}if(c==='reset')swaps=[];else if(c==='flip'||c==='boost'){perform(actions(sight(G.side)).find(m=>m.kind===c&&m.from===selected));return}else kind=c;render()}
+function chooseCmd(c){if(waiting())return;if(c==='readCard'&&selected<0){showBook(card(-1-selected).id);return}if(playing||preview||!c||bot()||$('modal').open)return;if(['frostKing','emberKing','lostKing'].includes(c)){if(chooseLord(G.side,c==='lostKing'?-1:c==='emberKing'?1:0)){selected=spot===null?LEADER_CARD:null;render();chime(526)}return}if(c==='reset')swaps=[];else if(c==='flip'||c==='boost'){perform(actions(sight(G.side)).find(m=>m.kind===c&&m.from===selected));return}else kind=c;render()}
 $('paidDraw').onclick=()=>{
  if(playing||preview||waiting()||bot()||G.phase!=='battle'||$('modal').open)return;
  const action=actions(sight(G.side)).find(m=>m.kind==='draw');
@@ -651,7 +686,7 @@ function start(mode,first,seed){epoch++;clearTimeout(timer);preview=false;lockFx
 function newGame(){if(net)return roomMenu();const items=[['人机对战',()=>start('ai')],['同屏双人',()=>start('local')]];if(G.phase==='battle')items.push(['认输',()=>popup('确认认输？','<p>本局将直接结束。</p>',[['取消'],['确认认输',()=>{note(sideName(viewer())+'认输');conclude(1-viewer());transition(false)}]])]);items.push(['返回主菜单',home],['返回棋盘']);popup('新对局','<p>选择模式会放弃当前进度，重新发牌并抽取先手。</p>',items)}
 $('journal').innerHTML=icon('log')+'战报';$('journal').onclick=()=>popup('对战记录','<p class="statline">第 '+G.round+' 轮 · '+sideName(G.first)+'先手'+(G.phase==='over'&&!net?' · 种子 '+G.seed:'')+'</p>'+G.log.map(([s,t])=>'<p>'+t+'</p>').join(''),[['返回棋盘']]);
 $('guide').innerHTML=icon('book')+'玩法';$('restart').innerHTML=icon('reset')+'新对局';audioLabel();
-$('guide').onclick=()=>popup('星契棋阵 · 全域布阵','<p><b>开局</b>　先点霜狼王或烬龙王选择君主。最左侧是独立的君主起始牌（0 攻、20 血）。先手先放，点选或拖到全盘任意空格。确认后落点公开，后手不能重叠。人机对战中电脑使用另一名君主。其余 5 张手牌可换 0～3 张。击倒敌方君主即胜。</p><p><b>① 走位</b>　点单位，再点相邻空格移动；点相邻的 ⇄ 友军换位，双方都须有移动机会且都会消耗移动，君主、盖牌也可参与。明置和暗置可选任意友军（含盖牌）上下左右一格的空位，也可从君主出发在两步内选空格。可以穿过友军，敌方君主、英雄和盖牌都会挡路。斜向只要一条路线畅通即可。选中君主后悬停目标格可预览。</p><p><b>② 出牌</b>　点手牌选明置或暗置，再点亮格或拖牌。有登场技能的英雄触发相应效果，普通英雄，当回合休整，不能移动或攻击。速攻英雄明置可立即行动。实心菱形表示可用，单位每回合可移动一格后再攻击一次，也可以直接攻击。攻击后结束该单位行动。君主移动后可选择攻击或施放技能。0 攻可主动攻击并揭开盖牌，不造成伤害，仍会受到还击。冰牙狼先移动再攻击触发突进，伤害 +1。</p><p><b>交锋</b>　近战双方同时按对方攻击力掉血。暮星鸮隔一空格直线远射时不受还击，贴身攻击仍为近战。守方阵亡仍还击，0 攻不会造成伤害。坚甲和星盾分别结算。伏击先结算，若攻击者已倒下则取消交锋。</p><p><b>特性与专属技能</b>　特性是通用规则，专属技能按卡面时机结算。登场技能仅在明置或主动翻开时生效，受击揭牌不会触发。盖牌被打死照常结算亡语。隐匿和盖牌不同：隐匿单位明置可见，只要没有主动攻击就持续隐匿，敌方无法指定。</p><p><b>③ 试探</b>　每方最多 2 张暗牌。盖下当回合休整。之后可移动，不能直接攻击。花 1 星能主动揭牌，触发登场，仍可攻击。被攻击揭牌不触发普通登场，流火狐会先伏击 1 点。暗牌挡住远射。</p><p><b>烬龙王 · 焰击</b>　花 3 星能，对横纵合计两步以内的明置敌方英雄造成 2 点伤害。坚甲与星盾各减 1；不触发还击。不能打君主或暗牌。两种君主技用完都结束君主行动。</p><p><b>霜狼王 · 星盾</b>　君主消耗本回合剩余行动和 2 星能，选自己或正交相邻的明置友军，抵消下次交锋或焰击伤害中的 1 点。下回合开始失效，不挡伏击或星蚀。</p><p><b>全域布阵</b>　组牌选择「连携」即可试新英雄。明置在场才会响应回合、召唤或阵亡事件。回合结束先结算夜哨，换手后刷新行动和星盾，再结算朝露。敌方召唤只算从手牌明置，主动翻开仍能触发登场。击退不是主动移动。受伤必须实际掉血并存活。</p><p><b>组牌</b>　主菜单分别编辑蓝赤双方的 24 张牌，同名最多 3 张。人机时赤方为电脑。玄岩犀会限制相邻敌人普攻；烛灵猫阵亡时治疗君主。法术从手牌直接点选亮格施放，不占棋格，不能暗置。春泉为受伤友方恢复至多 3 血；逐风沿君主所在行列把敌方英雄推向外侧空格。</p><p><b>轮次</b>　双方各行动一次算一轮，双方君主落位后，双方各从 1 星能开始，每轮初始星能加 1，最多 10。余量和临时加成不继承。后手额外获得一张可保留的 0 费星能牌，本回合 +1 星能。第二轮起抽 1 张，满 6 张跳过。己方回合可花 2 星能主动抽 1 张，每个己方回合限一次，自动抽牌和技能抽牌另算。等待对方行动或终局查看战场时，点击自己的手牌或场上单位可看技能与特性。手牌已满或牌库为空时不能抽，不扣费。第 11 轮起星蚀同时扣 1、2、3… 生命。同时阵亡比较其他星兽剩余生命总和，相同则平局。</p>',[['返回棋盘']]);
+$('guide').onclick=()=>popup('星契棋阵 · 全域布阵','<p><b>开局</b>　选择霜狼王、烬龙王或派翠西亚。君主技能均为 2 星能，每回合一次，无距离限制。最左侧是独立的君主起始牌（0 攻、20 血）。先手先放，点选或拖到全盘任意空格。确认后落点公开，后手不能重叠。人机对战中电脑使用另一名君主。其余 5 张手牌可换 0～3 张。击倒敌方君主即胜。</p><p><b>① 走位</b>　点单位，再点相邻空格移动；点相邻的 ⇄ 友军换位，双方都须有移动机会且都会消耗移动，君主、盖牌也可参与。明置和暗置可选任意友军（含盖牌）上下左右一格的空位，也可从君主出发在两步内选空格。可以穿过友军，敌方君主、英雄和盖牌都会挡路。斜向只要一条路线畅通即可。选中君主后悬停目标格可预览。</p><p><b>② 出牌</b>　点手牌选明置或暗置，再点亮格或拖牌。有登场技能的英雄触发相应效果，普通英雄，当回合休整，不能移动或攻击。速攻英雄明置可立即行动。实心菱形表示可用，单位每回合可移动一格后再攻击一次，也可以直接攻击。攻击后结束该单位行动。君主移动后可选择攻击或施放技能。0 攻可主动攻击并揭开盖牌，不造成伤害，仍会受到还击。冰牙狼先移动再攻击触发突进，伤害 +1。</p><p><b>交锋</b>　近战双方同时按对方攻击力掉血。暮星鸮隔一空格直线远射时不受还击，贴身攻击仍为近战。守方阵亡仍还击，0 攻不会造成伤害。坚甲和星盾分别结算。伏击先结算，若攻击者已倒下则取消交锋。</p><p><b>特性与专属技能</b>　特性是通用规则，专属技能按卡面时机结算。登场技能仅在明置或主动翻开时生效，受击揭牌不会触发。盖牌被打死照常结算亡语。隐匿和盖牌不同：隐匿单位明置可见，只要没有主动攻击就持续隐匿，敌方无法指定。</p><p><b>③ 试探</b>　每方最多 2 张暗牌。盖下当回合休整。之后可移动，不能直接攻击。花 1 星能主动揭牌，触发登场，仍可攻击。被攻击揭牌不触发普通登场，流火狐会先伏击 1 点。暗牌挡住远射。</p><p><b>烬龙王 · 焰击</b>　花 2 星能，对任意明置敌方英雄造成 2 点伤害。坚甲与星盾各减 1；不触发还击。不能打君主或暗牌。君主技用完即结束君主行动。</p><p><b>派翠西亚 · 异常状态</b>　可选择双方明置英雄和君主。麻痹、睡眠禁止移动和主动攻击，睡眠受伤解除。禁足只禁止移动，致盲只禁止主动攻击。四种状态等概率，可叠加，均不影响还击。</p><p><b>霜狼王 · 星盾</b>　君主消耗本回合剩余行动和 2 星能，选任意明置友方单位，抵消下次交锋或焰击伤害中的 1 点。下回合开始失效，不挡伏击或星蚀。</p><p><b>全域布阵</b>　组牌选择「连携」即可试新英雄。明置在场才会响应回合、召唤或阵亡事件。回合结束先结算夜哨，换手后刷新行动和星盾，再结算朝露。敌方召唤只算从手牌明置，主动翻开仍能触发登场。击退不是主动移动。受伤必须实际掉血并存活。</p><p><b>组牌</b>　主菜单分别编辑蓝赤双方的 24 张牌，同名最多 3 张。人机时赤方为电脑。玄岩犀会限制相邻敌人普攻；烛灵猫阵亡时治疗君主。法术从手牌直接点选亮格施放，不占棋格，不能暗置。春泉为受伤友方恢复至多 3 血；逐风沿君主所在行列把敌方英雄推向外侧空格。</p><p><b>轮次</b>　双方各行动一次算一轮，双方君主落位后，双方各从 1 星能开始，每轮初始星能加 1，最多 10。余量和临时加成不继承。后手额外获得一张可保留的 0 费星能牌，本回合 +1 星能。第二轮起抽 1 张，满 6 张跳过。己方回合可花 2 星能主动抽 1 张，每个己方回合限一次，自动抽牌和技能抽牌另算。等待对方行动或终局查看战场时，点击自己的手牌或场上单位可看技能与特性。手牌已满或牌库为空时不能抽，不扣费。第 11 轮起星蚀同时扣 1、2、3… 生命。同时阵亡比较其他星兽剩余生命总和，相同则平局。</p>',[['返回棋盘']]);
 $('restart').onclick=newGame;$('sound').onclick=()=>{soundOn=!soundOn;audioLabel();chime(465)};$('end').onclick=closeTurn;
 $('commands').onclick=e=>chooseCmd(e.target.closest('button')?.dataset.cmd);
 for(const id of ['board','tray'])$(id).onclick=e=>{if(ignoreClick)return;const b=e.target.closest('[data-pos]');if(b)pick(+b.dataset.pos)};
@@ -689,6 +724,620 @@ function elemental(id,point,layer=$('fx'),test=false){
  }
 }
 let bookId=2;
+
+// 来稿独立于通用牌池，图鉴序号不作手牌实例号使用。
+const paradiseCards=[
+ {
+  "no": 1,
+  "title": "“迷雾乌鸦”",
+  "name": "华格纳",
+  "type": "英雄",
+  "rarity": "B",
+  "cost": 1,
+  "atk": 2,
+  "hp": 1,
+  "text": "“不受「异常状态」影响”",
+  "generatedOnly": false
+ },
+ {
+  "no": 2,
+  "title": "",
+  "name": "诅咒",
+  "type": "法术",
+  "rarity": "B",
+  "cost": 1,
+  "atk": null,
+  "hp": null,
+  "text": "“使1个英雄陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 3,
+  "title": "“阿斯玛代”",
+  "name": "艾比盖儿",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 2,
+  "atk": 2,
+  "hp": 3,
+  "text": "“陷入「异常状态」时,获得+1/+1”（指攻击和血量各+1）",
+  "generatedOnly": false
+ },
+ {
+  "no": 4,
+  "title": "",
+  "name": "疯狂契约",
+  "type": "神器",
+  "rarity": "N",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“装备英雄获得+3/+3,当前回合结束时装备英雄陷入「异常状态」,神器失效”（+3/+3,指攻击和血量各+3）",
+  "generatedOnly": false
+ },
+ {
+  "no": 5,
+  "title": "“摩洛”",
+  "name": "梅莉",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 2,
+  "atk": 1,
+  "hp": 2,
+  "text": "“[神盾],失去神盾时,使1个随机敌方单位陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 6,
+  "title": "",
+  "name": "灵魂冻结",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“对所有英雄造成1点伤害,若目标处于「异常状态」,则额外增加2点伤害”",
+  "generatedOnly": false
+ },
+ {
+  "no": 7,
+  "title": "",
+  "name": "折光棱镜",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“在己方君主相邻位置召唤满0/1带有嘲讽的「镜像使魔」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 8,
+  "title": "",
+  "name": "幻象",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“将1个「异常状态」英雄的复制加入你的手牌”",
+  "generatedOnly": false
+ },
+ {
+  "no": 9,
+  "title": "",
+  "name": "遮断屏障",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“己方英雄当前回合不再受 「异常状态」影响”",
+  "generatedOnly": false
+ },
+ {
+  "no": 10,
+  "title": "“莫斯提马”",
+  "name": "蕾菈",
+  "type": "英雄",
+  "rarity": "SR",
+  "cost": 2,
+  "atk": 1,
+  "hp": 1,
+  "text": "“战吼:消灭1个攻击2及以下的随机敌方英雄”",
+  "generatedOnly": false
+ },
+ {
+  "no": 11,
+  "title": "“莫斯提马”",
+  "name": "雪兔外派员-蕾菈",
+  "type": "英雄",
+  "rarity": "SR",
+  "cost": 2,
+  "atk": 1,
+  "hp": 1,
+  "text": "“战吼:选择1个英雄,若目标攻击大于2点,对其造成2点伤害,否则使其获得+1/+1”（指攻击和血量各+1）",
+  "generatedOnly": false
+ },
+ {
+  "no": 12,
+  "title": "",
+  "name": "双刃剑",
+  "type": "法术",
+  "rarity": "SR",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“消灭1个英雄,使其所属方使用下1张法术牌时,减少被消灭英雄行动力的消耗”",
+  "generatedOnly": false
+ },
+ {
+  "no": 13,
+  "title": "",
+  "name": "灵魂破碎",
+  "type": "法术",
+  "rarity": "B",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“对1个英雄造成2点伤害,若目标处于「异常状态」,则造成4点伤害”",
+  "generatedOnly": false
+ },
+ {
+  "no": 14,
+  "title": "",
+  "name": "邪魔低语",
+  "type": "法术",
+  "rarity": "B",
+  "cost": 2,
+  "atk": null,
+  "hp": null,
+  "text": "“使全场英雄陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 15,
+  "title": "",
+  "name": "暗影契约",
+  "type": "法术",
+  "rarity": "N",
+  "cost": 3,
+  "atk": null,
+  "hp": null,
+  "text": "“解除己方所有英雄的「异常状态”",
+  "generatedOnly": false
+ },
+ {
+  "no": 16,
+  "title": "",
+  "name": "福音法典",
+  "type": "法术",
+  "rarity": "N",
+  "cost": 3,
+  "atk": null,
+  "hp": null,
+  "text": "“从牌库中抽2张牌”",
+  "generatedOnly": false
+ },
+ {
+  "no": 17,
+  "title": "“大衮”",
+  "name": "闪",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 3,
+  "atk": 3,
+  "hp": 2,
+  "text": "“战吼:对1个敌方英雄造成1+场上「异常状态」单位数量的伤害”",
+  "generatedOnly": false
+ },
+ {
+  "no": 18,
+  "title": "“戴斯”",
+  "name": "莓蜜",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 3,
+  "atk": 1,
+  "hp": 1,
+  "text": "“战吼:对所有敌方英雄造成1点伤害,使己方君主回复等值的生命”",
+  "generatedOnly": false
+ },
+ {
+  "no": 19,
+  "title": "“基抹”",
+  "name": "蓝侬",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 3,
+  "atk": 3,
+  "hp": 2,
+  "text": "“战吼:解除1个单位身上的「异常状态」,并将对应的「诅咒」加入你的手牌”",
+  "generatedOnly": false
+ },
+ {
+  "no": 20,
+  "title": "“利维坦”",
+  "name": "西西莉雅",
+  "type": "英雄",
+  "rarity": "SR",
+  "cost": 3,
+  "atk": 3,
+  "hp": 3,
+  "text": "“你的回合结束时,使1个随机敌方英雄陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 21,
+  "title": "",
+  "name": "等价交换",
+  "type": "法术",
+  "rarity": "SR",
+  "cost": 3,
+  "atk": null,
+  "hp": null,
+  "text": "“对1个敌方英雄造成3点伤害,使己方君主回复3点生命”",
+  "generatedOnly": false
+ },
+ {
+  "no": 22,
+  "title": "“阿斯莫德”",
+  "name": "妮基",
+  "type": "英雄",
+  "rarity": "B",
+  "cost": 3,
+  "atk": 2,
+  "hp": 4,
+  "text": "“战吼:使1个随机敌方英雄和1个其他己方英雄陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 23,
+  "title": "“阿撒兹勒”",
+  "name": "奥斯卡",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 4,
+  "atk": 3,
+  "hp": 5,
+  "text": "“嘲讽,不受「异常状态」影响”",
+  "generatedOnly": false
+ },
+ {
+  "no": 24,
+  "title": "“贝尔芬格”",
+  "name": "维特",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 4,
+  "atk": 4,
+  "hp": 4,
+  "text": "“回合结束时为己方君主回复1点生命”",
+  "generatedOnly": false
+ },
+ {
+  "no": 25,
+  "title": "“亚巴顿”",
+  "name": "爱黛儿",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 4,
+  "atk": 4,
+  "hp": 4,
+  "text": "“战吼:解除周围一圈内己方英雄的「异常状态」,并使目标获得+1/+1”（指攻击和血量各+1）",
+  "generatedOnly": false
+ },
+ {
+  "no": 26,
+  "title": "“玛门”",
+  "name": "金",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 4,
+  "atk": 4,
+  "hp": 3,
+  "text": "“亡语:使全场英雄陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 27,
+  "title": "“亚斯托勒”",
+  "name": "弗莉达",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 4,
+  "atk": 3,
+  "hp": 3,
+  "text": "“你的回合结束时,解除己方所有英雄的「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 28,
+  "title": "“临门”",
+  "name": "贝儿",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 4,
+  "atk": 4,
+  "hp": 4,
+  "text": "“战吼:当场上有己方「恶魔」时,解除所有己方单位的「异常状态」,每解除1个,使1个随机敌方单位陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 29,
+  "title": "",
+  "name": "变形毒药",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 4,
+  "atk": null,
+  "hp": null,
+  "text": "“将1个英雄变身为1/1的「青蛙」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 30,
+  "title": "",
+  "name": "禁忌果实",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 4,
+  "atk": null,
+  "hp": null,
+  "text": "“当目标是敌方单位时,造成4点伤害,当目标是己方单位时,回复4点生命”",
+  "generatedOnly": false
+ },
+ {
+  "no": 31,
+  "title": "“亚得米勒”",
+  "name": "泰勒",
+  "type": "英雄",
+  "rarity": "SR",
+  "cost": 4,
+  "atk": 3,
+  "hp": 4,
+  "text": "“战吼:使己方英雄身上的麻痹变为可以移动2格距离,睡眠变为可以攻击2格距离,禁足变为隐匿,致盲转化为神盾”",
+  "generatedOnly": false
+ },
+ {
+  "no": 32,
+  "title": "“亚必迭”",
+  "name": "约瑟芬",
+  "type": "英雄",
+  "rarity": "SR",
+  "cost": 4,
+  "atk": 3,
+  "hp": 1,
+  "text": "“神盾,己方英雄失去神盾时,恢复行动次数”",
+  "generatedOnly": false
+ },
+ {
+  "no": 33,
+  "title": "",
+  "name": "狂乱梦魇",
+  "type": "法术",
+  "rarity": "SR",
+  "cost": 4,
+  "atk": null,
+  "hp": null,
+  "text": "“对1个英雄造成4点伤害,若目标处于「异常状态」,则将其消灭”",
+  "generatedOnly": false
+ },
+ {
+  "no": 34,
+  "title": "“彼列”",
+  "name": "杰斯珀",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 5,
+  "atk": 1,
+  "hp": 1,
+  "text": "“战吼:将1个陷入「异常状态」的己方英雄变为6/6的「恶魔」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 35,
+  "title": "“塞恩”",
+  "name": "波莉",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 5,
+  "atk": 4,
+  "hp": 5,
+  "text": "“嘲讽,陷入「异常状态」时,己方君主回复3点生命”",
+  "generatedOnly": false
+ },
+ {
+  "no": 36,
+  "title": "“尼斯洛”",
+  "name": "洛歌仙妮",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 5,
+  "atk": 3,
+  "hp": 5,
+  "text": "“当自身陷入「异常状态」时,将1张「恶魔」洗入你的牌库”",
+  "generatedOnly": false
+ },
+ {
+  "no": 37,
+  "title": "",
+  "name": "堕落",
+  "type": "法术",
+  "rarity": "N",
+  "cost": 5,
+  "atk": null,
+  "hp": null,
+  "text": "“将1个己方英雄变为6/6的「恶魔”",
+  "generatedOnly": false
+ },
+ {
+  "no": 38,
+  "title": "「恶魔」",
+  "name": "戴蒙",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 6,
+  "atk": 6,
+  "hp": 6,
+  "text": "",
+  "generatedOnly": true
+ },
+ {
+  "no": 39,
+  "title": "“萨麦尔”",
+  "name": "维克多",
+  "type": "英雄",
+  "rarity": "R",
+  "cost": 5,
+  "atk": 5,
+  "hp": 7,
+  "text": "“移动距离为2格,战吼:自身陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 40,
+  "title": "",
+  "name": "炼狱业火",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 5,
+  "atk": null,
+  "hp": null,
+  "text": "“造成5点伤害,随机分配到所有敌方英雄,被击中的英雄陷入「异常状态」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 41,
+  "title": "",
+  "name": "死亡宣告",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 5,
+  "atk": null,
+  "hp": null,
+  "text": "“消灭1个敌方英雄”",
+  "generatedOnly": false
+ },
+ {
+  "no": 42,
+  "title": "",
+  "name": "背德祈愿",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 6,
+  "atk": null,
+  "hp": null,
+  "text": "“将3张随机失乐园法术牌加入你的手牌,其行动力消耗-1”",
+  "generatedOnly": false
+ },
+ {
+  "no": 43,
+  "title": "",
+  "name": "致命治疗",
+  "type": "法术",
+  "rarity": "R",
+  "cost": 6,
+  "atk": null,
+  "hp": null,
+  "text": "“对1个君主造成5点伤害,在你的回合开始时,目标君主回复10点生命”",
+  "generatedOnly": false
+ },
+ {
+  "no": 44,
+  "title": "“别西ト”",
+  "name": "碧安卡",
+  "type": "英雄",
+  "rarity": "B",
+  "cost": 6,
+  "atk": 6,
+  "hp": 6,
+  "text": "“战吼:对所有其他单位造成1点伤害,若目标处于「异常状态」,则造成2点伤害”",
+  "generatedOnly": false
+ },
+ {
+  "no": 45,
+  "title": "“塔姆斯”",
+  "name": "弗克斯",
+  "type": "英雄",
+  "rarity": "B",
+  "cost": 6,
+  "atk": 5,
+  "hp": 5,
+  "text": "“陷入「异常状态」时,麻痹变为可以移动2格距离,睡眠变为可以攻击2格距离,禁足变为隐匿,致盲转化为神盾”",
+  "generatedOnly": false
+ },
+ {
+  "no": 46,
+  "title": "“亚利”",
+  "name": "海柔",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 7,
+  "atk": 4,
+  "hp": 3,
+  "text": "“亡语:从己方牌库中召唤1个「恶魔」”",
+  "generatedOnly": false
+ },
+ {
+  "no": 47,
+  "title": "",
+  "name": "鲜血献祭",
+  "type": "法术",
+  "rarity": "SR",
+  "cost": 7,
+  "atk": null,
+  "hp": null,
+  "text": "“消灭所有未陷入「异常状态」的英雄”",
+  "generatedOnly": false
+ },
+ {
+  "no": 48,
+  "title": "“路西法”",
+  "name": "露西",
+  "type": "英雄",
+  "rarity": "SSR",
+  "cost": 7,
+  "atk": 5,
+  "hp": 5,
+  "text": "“神盾,你的回合结束时获得+1/+1”（指攻击和血量各+1）",
+  "generatedOnly": false
+ },
+ {
+  "no": 49,
+  "title": "“玛尔西巴”",
+  "name": "伍德洛",
+  "type": "英雄",
+  "rarity": "N",
+  "cost": 8,
+  "atk": 6,
+  "hp": 8,
+  "text": "“嘲讽,回复己方「恶魔」攻击过量伤害等值的生命”",
+  "generatedOnly": false
+ },
+ {
+  "no": 50,
+  "title": "“撒旦”",
+  "name": "休果",
+  "type": "英雄",
+  "rarity": "SSR",
+  "cost": 8,
+  "atk": 6,
+  "hp": 6,
+  "text": "“每当自身陷入「异常状态」时,传送到随机空格,在原地召唤1个6/6的「恶魔」代替自身承受”",
+  "generatedOnly": false
+ }
+];
+function paradiseBook(){
+ const dialog=$('album');dialog.classList.add('paradise');
+ dialog.innerHTML='<div class="topline"><span>失乐园 · 阵营图鉴</span><button id="closeParadise" aria-label="关闭图鉴">×</button></div><div class="paradiseBody"><div class="royal">'+lord(-1,'archive')+'<div><h2>派翠西亚</h2><p>君主　0 攻 / 20 血</p><p>'+creatures[-1].text+'</p></div></div><div class="filters"><input aria-label="搜索失乐园" placeholder="搜索卡名、称号或效果"><select aria-label="卡牌类型"><option value="">全部类型</option><option>英雄</option><option>法术</option><option>神器</option></select><output></output></div><div class="atlas"></div></div>';
+ const search=dialog.querySelector('input'),type=dialog.querySelector('select');
+ function filter(){const found=paradiseCards.filter(c=>(!type.value||c.type===type.value)&&(c.name+c.title+c.text+c.rarity).includes(search.value.trim()));
+ dialog.querySelector('output').textContent=found.length+' / 50';
+ dialog.querySelector('.atlas').innerHTML=found.map(c=>'<article><small>'+c.no+' · '+c.type+'　'+c.rarity+'　'+c.cost+' 费'+(c.generatedOnly?' · 仅生成':'')+'</small><h3>'+c.name+'</h3><small>'+c.title+(c.type==='英雄'?'　'+c.atk+' 攻 / '+c.hp+' 血':'')+'</small><p>'+c.text+'</p></article>').join('')||'<p>没有匹配的卡牌</p>'}
+ search.oninput=type.onchange=filter;filter();$('closeParadise').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.classList.remove('paradise'),{once:true});dialog.showModal();
+}
+$('lostBook').onclick=paradiseBook;
 function showBook(id=2){
  const modal=$('album');if(playing||preview||$('modal').open||!Number.isInteger(id)||id<2||id>=creatures.length)return;
  bookId=id;const t=creatures[id],[name,place,ability,verse]=folio[id-2];modal.style.setProperty('--depth',t.palette[2]);modal.style.setProperty('--accent',t.palette[0]);
@@ -700,7 +1349,7 @@ function showBook(id=2){
  $('tryBeast').onclick=()=>{const l=modal.querySelector('.folioBurst');l.replaceChildren();elemental(id,{x:l.clientWidth/2,y:l.clientHeight*.46,w:l.clientWidth},l,true);const title=document.createElement('div');title.className='caption';title.textContent=ability;l.append(title);setTimeout(()=>title.remove(),970)};
  if(!modal.open)modal.showModal();modal.scrollTop=0;$('tryBeast').focus({preventScroll:true});
 }
-$('album').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$(e.key==='ArrowRight'?'nextBeast':'prevBeast').click()}e.stopPropagation()};$('openBook').onclick=()=>showBook(2);
+$('album').onkeydown=e=>{if($('album').classList.contains('paradise'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$(e.key==='ArrowRight'?'nextBeast':'prevBeast').click()}e.stopPropagation()};$('openBook').onclick=()=>showBook(2);
 $('tray').addEventListener('contextmenu',e=>{const b=e.target.closest('button[data-pos]');if(!b||b.disabled||+b.dataset.pos===LEADER_CARD)return;e.preventDefault();drag=null;showBook(card(-1-Number(b.dataset.pos)).id)});
 
 const forge=$('forge');let editing=0,draft=[];
@@ -727,4 +1376,4 @@ forge.onclick=e=>{
  const key=Object.keys(b.dataset)[0];if(key)forge.querySelector('[data-'+key+'="'+b.dataset[key]+'"]')?.focus({preventScroll:true});
 };
 home();
-</script><script src="room.js?v=112"></script></body></html>
+</script><script src="room.js?v=113"></script></body></html>

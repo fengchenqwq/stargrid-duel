@@ -15,7 +15,7 @@ function engine(room) {
   function act(s, msg) {
     const {type, lord, deck, serial, match} = msg;
     if (!seats.includes(s) || match !== room.match) return false;
-    if (!G && !decks[s] && type === 'ready' && validDeck(deck) && [0,1].includes(lord)) {
+    if (!G && !decks[s] && type === 'ready' && validDeck(deck) && lordIds.includes(lord)) {
       decks[s] = deck;
       room.lords[s] = lord;
       if (decks.every(Boolean)) {

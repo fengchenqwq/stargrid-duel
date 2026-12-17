@@ -85,3 +85,18 @@ assert.equal(b.states[0].game,null);
 await a.send(2,{type:'again'},true);await a.send(0,{type:'again'});await a.send(1,{type:'again'});
 await a.send(0,{type:'ready',lord:0,deck,match:1},true);
 console.log('通过：房间隔离、观战只读与保密、能量及双向换位、组牌与换牌校验、越权与重复操作、盖牌保密、移后攻击、揭牌、星蚀结算、旧局消息拦截');
+
+// 跨全盘技能、状态结算及观战同步。牌组与线上正式校验相同。
+const lost=harness();await lost.login(0,true);await lost.login(1);await lost.login(2);
+for(const who of [0,1])await lost.send(who,{type:'ready',lord:-1,deck});
+const opener=lost.states[0].game.first;
+for(const who of [opener,1-opener])await lost.send(who,{type:'setup',swaps:[],pos:who?15:0});
+const next=async()=>lost.send(lost.states[0].game.side,{type:'act',kind:'end',from:-200,to:-200});
+const castCurse=(who,to,bad=false)=>lost.send(who,{type:'act',kind:'curse',from:who?15:0,to},bad);
+const target=opener?0:15;
+await castCurse(opener,target,true);await next();await next();await castCurse(opener,target);
+const firstLayer=lost.states[0].game.grid[target].conditions[0];assert.equal(firstLayer.left,2);assert(['麻痹','睡眠','禁足','致盲'].includes(firstLayer.name));
+assert.deepEqual(lost.states[2].game.grid[target].conditions,[firstLayer]);assert.equal(lost.states[0].game.players[opener].mana,0);
+await castCurse(opener,target,true);await next();await castCurse(1-opener,target);assert.deepEqual(lost.states[1].game.grid[target].conditions.map(x=>x.left),[1,2]);
+await next();assert.deepEqual(lost.states[1].game.grid[target].conditions.map(x=>x.left),[1]);await next();assert.equal(lost.states[1].game.grid[target].conditions.length,0);
+console.log('通过：派翠西亚跨全场、自选君主、叠加、到期及观战一致');
