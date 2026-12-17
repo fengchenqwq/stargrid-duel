@@ -1,0 +1,19 @@
+name = "stargrid-duel"
+main = "worker.mjs"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[assets]
+directory = "../GitHub-Pages"
+run_worker_first = ["/room/*"]
+
+[build]
+command = "node build.mjs"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "DuelRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DuelRoom"]

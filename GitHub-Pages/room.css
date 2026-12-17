@@ -1,0 +1,28 @@
+#crest #friends{margin-top:1vh;color:#bcfcff;border-block:1px solid #7be5f8aa;background:linear-gradient(90deg,transparent,#104462 21%,#143a56 78%,transparent);text-shadow:0 0 14px #87ebff}
+#crest #friends:hover{filter:brightness(1.25)}
+#room{width:min(456px,94vw);padding:24px clamp(18px,5vw,32px);max-height:94svh;text-align:center;background:radial-gradient(ellipse at 50% 5%,#1b4057,transparent 67%),#091628}
+#room h2{margin:8px 0 10px;font-size:25px;letter-spacing:.16em}
+#room .eyebrow{font:13px var(--serif);letter-spacing:.24em;color:#9ae8ed}
+#room p,#room label{font-size:14px;color:#c6ddef;margin:9px 0;line-height:1.6}
+#room .row{display:flex;align-items:center;gap:10px;margin:12px 0}
+#room button{margin:0;cursor:pointer;background:#07152866;min-height:42px}
+#room .primary{color:#271906;background:linear-gradient(#fff0bb,#deaf61);font-weight:700}
+#room button:disabled{opacity:.55;cursor:default}
+#room button:hover:not(:disabled){filter:brightness(1.22);border-color:#fce6ad}
+#room .back{border:0;color:#aec5d7;padding:6px;margin-top:5px}
+#room input,#room select{font:16px var(--serif);color:#ffe7ad;border:1px solid #577089;padding:10px 12px;min-width:0;background:#071326;border-radius:4px;width:100%}
+#room input{text-align:center;letter-spacing:.13em;text-transform:uppercase}
+#room #share{font:13px sans-serif;text-transform:none;letter-spacing:0}
+#room #joinRoom,#room #copyRoom{width:38%;white-space:nowrap}
+#room .lords button{padding:6px;position:relative;font:700 16px var(--serif);color:#efe8d8;overflow:hidden;border:1px solid #8294a577}
+#room .lords button[aria-pressed=true]{border-color:#ffe4a3;box-shadow:inset 0 0 20px #f1cb752b;background:#224563}
+#room .lords button[aria-pressed=true]::after{content:'✦';color:#ffdf92;position:absolute;right:8px;top:5px}
+#room .lords svg{display:block;width:100%;height:clamp(54px,14svh,112px);margin-bottom:6px}
+#room small{display:block;color:#bbd7df;font:13px/1.8 var(--serif)}
+#room #roomCode{font:700 27px Georgia;letter-spacing:.13em;color:#ffe2a2}
+#room .line{border-top:1px solid #dfc07c47;margin:18px 0 12px}
+#room #roomStatus{color:#9ef1ed;margin:12px 0}
+#room .decks{white-space:nowrap;text-align:left}
+#room .decks select{flex:1}
+#room #joinForm{margin-bottom:0}
+@media(max-height:570px) and (orientation:landscape){#crest #friends,#crest #buildDeck,#crest #duo{margin-top:3px}#crest p{margin:.5vh 0}#crest h2{font-size:11vh}}
