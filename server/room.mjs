@@ -58,7 +58,7 @@ function engine(room) {
   function view(s) {
     if (!G) return null;
     const {mode, first, side, round, phase, winner, serial, last, log} = G;
-    const players = G.players.map((p,i) => ({mana:p.mana, max:p.max, pos:p.pos,
+    const players = G.players.map((p,i) => ({mana:p.mana, max:p.max, pos:p.pos, paidDrawUsed:!!p.paidDrawUsed,
       leader:phase==='setup' && i!==s && p.pos===null ? {hp:20} : p.leader,
       hand:i===s ? p.hand : Array(p.hand.length).fill(null), deck:{length:p.deck.length}}));
     return {mode, first, side, round, phase, winner, serial, last, log, players, grid:s===observer ? G.grid.map(u=>u?.hidden?{hidden:true,side:u.side}:u) : sight(s).grid};
