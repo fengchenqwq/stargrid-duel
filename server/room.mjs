@@ -1,5 +1,6 @@
 const expiry = 24 * 60 * 60 * 1000;
 const seats = [0, 1];
+const observer = 'watch';
 const send = (ws, data) => { try { ws.send(JSON.stringify(data)) } catch {} };
 const reject = (ws, error) => { send(ws, {error, fatal:true}); ws.close(4003, error) };
 
@@ -13,7 +14,7 @@ function engine(room) {
   }
   function act(s, msg) {
     const {type, lord, deck, serial, match} = msg;
-    if (match !== room.match) return false;
+    if (!seats.includes(s) || match !== room.match) return false;
     if (!G && !decks[s] && type === 'ready' && validDeck(deck) && [0,1].includes(lord)) {
       decks[s] = deck;
       room.lords[s] = lord;
@@ -60,7 +61,7 @@ function engine(room) {
     const players = G.players.map((p,i) => ({mana:p.mana, max:p.max, pos:p.pos,
       leader:phase==='setup' && i!==s && p.pos===null ? {hp:20} : p.leader,
       hand:i===s ? p.hand : Array(p.hand.length).fill(null), deck:{length:p.deck.length}}));
-    return {mode, first, side, round, phase, winner, serial, last, log, players, grid:sight(s).grid};
+    return {mode, first, side, round, phase, winner, serial, last, log, players, grid:s===observer ? G.grid.map(u=>u?.hidden?{hidden:true,side:u.side}:u) : sight(s).grid};
   }
   return {act, view};
 }
@@ -91,10 +92,12 @@ export class DuelRoom {
   broadcast(room, extra={}) {
     const all = this.sockets(), online = seats.map(s => all.some(ws => ws.deserializeAttachment()===s));
     const {view} = engine(room);
+    const watchers = all.filter(ws=>ws.deserializeAttachment()===observer).length;
+    const publicGame = watchers ? view(observer) : null;
     for (const ws of all) {
       const s = ws.deserializeAttachment();
-      send(ws, {s, online, ready:room.decks.map(Boolean), again:room.again, match:room.match,
-        game:view(s), ...extra});
+      send(ws, {s:s===observer?null:s, spectating:s===observer, watchers, online, ready:room.decks.map(Boolean), again:room.again, match:room.match,
+        game:s===observer?publicGame:view(s), ...extra});
     }
   }
   async webSocketMessage(ws, data) {
@@ -115,13 +118,17 @@ export class DuelRoom {
       s = room.keys.indexOf(msg.key);
       if (s < 0) {
         if (msg.create) return reject(ws,'房号冲突，请重新创建');
-        if (room.keys[1]) return reject(ws,'房间已有两位玩家');
+        if (room.keys[1]) {
+          ws.serializeAttachment(observer);
+          return this.broadcast(room);
+        }
         room.keys[1] = msg.key; s = 1;
       }
       for (const old of this.sockets()) if (old.deserializeAttachment()===s) reject(old,'已在其他页面恢复本局');
       ws.serializeAttachment(s);
     } else {
       if (!room) return reject(ws,'房间已过期');
+      if (s===observer) return send(ws,{error:'观战席只能观看对局。'});
       event = engine(room).act(s,msg);
       if (!event) return send(ws, {error:'操作无效或已过期，请重新选择。'});
     }

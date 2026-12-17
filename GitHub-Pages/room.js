@@ -28,7 +28,7 @@ function openRooms(code='', message='') {
   const recent = saved('stargrid.lastRoom');
   const resume = !code && codePattern.test(recent) && saved(sessionKey(recent));
   roomPanel(`<h2>${code?'收到对战邀请':'好友对战'}</h2>
-    <p>${code?'加入房间后，双方各自选择君主与牌组。':'创建房间，把邀请链接发给一位好友。'}</p>
+    <p>${code?'前两位玩家对战，满员后自动进入观战席。':'创建房间，将同一链接发给好友，满员后可观战。'}</p>
     ${!code?'<button class="primary" id="createRoom">创建房间</button><div class="line"></div>':''}
     <form class="row" id="joinForm"><input id="roomInput" aria-label="房间号" autocomplete="off" maxlength="8" placeholder="输入 8 位房间号" value="${code}"><button id="joinRoom" class="primary">加入</button></form>
     ${resume?`<button id="resumeRoom">回到房间 ${recent}</button>`:''}<p role="status" id="roomStatus"></p>`);
@@ -115,16 +115,21 @@ function connectRoom(n) {
   ws.onclose=()=>{if(current())retry()};
 }
 function sendRoom(msg) {
-  if (!net?.connected||net.pending||net.ws.readyState!==1)return;
+  if (!net?.connected||net.spectating||net.pending||net.ws.readyState!==1)return;
   net.pending=true;
   net.ws.send(JSON.stringify({...msg, match:net.match, serial:net.inGame?G.serial:undefined}));
 }
 function chooseDeck() {
-  const n=net,s=n.s,locked=n.ready[s],friend=n.online[1-s];
+  const n=net;
+  if(n.spectating){
+    roomPanel(`<h2>观战席 · ${n.code}</h2><p id="roomStatus" role="status">${n.ready.filter(Boolean).length} / 2 已准备　·　${n.watchers} 人观战</p><p>双方确认出战后自动进入棋盘。手牌和未揭开的盖牌仅本人可见。</p>`);
+    return;
+  }
+  const s=n.s,locked=n.ready[s],friend=n.online[1-s];
   const status=!friend?'等待好友进入房间':n.ready[1-s]?'好友已准备':'好友正在选择君主与牌组';
   roomPanel(`<h2>房间 <span id="roomCode">${n.code}</span></h2>
     <div class="row"><input id="share" aria-label="邀请链接" readonly><button id="copyRoom">复制邀请</button></div>
-    <p id="roomStatus" role="status">你是${sideName(s)}　·　${status}</p>
+    <p id="roomStatus" role="status">你是${sideName(s)}　·　${status}　·　${n.watchers} 人观战</p>
     ${locked?'<div class="line"></div><p>你已准备好，双方准备后自动开始。</p>':`
     <div class="row lords">${[0,1].map(i=>`<button data-lord="${i}" aria-pressed="${i===n.lord}">${lord(i,'room'+i)}${creatures[i].name}<small>${creatures[i].skill} · ${i?3:2} 星能</small></button>`).join('')}</div>
     <label class="row decks">出战牌组<select id="roomDeck">${[...Object.keys(recipes),'我的蓝方牌组','我的赤方牌组'].map(name=>`<option ${name===n.deck?'selected':''}>${name}</option>`).join('')}</select>24 张</label>
@@ -143,13 +148,14 @@ function chooseDeck() {
 function turnLabel(){
   if(!net.connected)return '正在重连';
   if(net.pending)return '同步中';
+  if(net.spectating)return sideName(G.side)+(net.online[G.side]?(G.phase==='setup'?'布阵':'行动'):'离线');
   if(!net.online[1-net.s])return '好友离线';
   return G.side===net.s?(G.phase==='setup'?'选择起点':'你的行动'):(G.phase==='setup'?'对手布阵':'对手行动');
 }
 async function applyRoom(data){
   const n=net, {s,online,match,again,ready,game,move}=data;
   const votesChanged=n.again.some((v,i)=>v!==again[i]);
-  Object.assign(n,{s,online,match,again,ready});
+  Object.assign(n,{s,online,match,again,ready,spectating:!!data.spectating,watchers:data.watchers??0});
   if(!game){
     if(n.inGame){$('modal').close();document.body.classList.add('home');$('lobby').hidden=false;G=undefined}
     n.inGame=false;chooseDeck();return;
@@ -169,12 +175,17 @@ async function applyRoom(data){
 }
 function roomMenu(){
   const items=[['返回棋盘']];
+  if(net.spectating)return popup('观战 · '+net.code,`<p>${net.watchers} 人观战。双方再战时将自动继续观看。</p>`,[...items,['退出观战',home]]);
   if(G.phase!=='over')items.push(['认输',()=>popup('确认认输？','<p>本局将直接结束。</p>',[['取消'],['确认认输',()=>sendRoom({type:'resign'})]])]);
   items.push(['暂离并返回主菜单',home]);
   popup('房间 '+net.code,'<p>你是'+sideName(net.s)+'，好友'+(net.online[1-net.s]?'在线':'离线')+'。暂离后，可在同一浏览器通过原链接重连。</p>',items);
 }
-function rematch(){if(!net.again[net.s])sendRoom({type:'again'})}
+function rematch(){if(!net.spectating&&!net.again[net.s])sendRoom({type:'again'})}
 function onlineResult(){
+  if(net.spectating){
+    $('modal').close();
+    return popup(resultName(),`<p>第 ${G.round} 轮 · ${G.log[0][1]}</p><p>双方再战后自动继续观战。</p>`,[['查看战场'],['退出观战',home]]);
+  }
   const mine=net.again[net.s],other=net.again[1-net.s];
   const items=mine?[]:[[other?'接受再战':'再来一局 · 交换先手',rematch]];
   items.push(['查看战场'],['返回主菜单',home]);
