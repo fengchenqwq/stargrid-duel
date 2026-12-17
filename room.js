@@ -131,7 +131,7 @@ function chooseDeck() {
     <div class="row"><input id="share" aria-label="邀请链接" readonly><button id="copyRoom">复制邀请</button></div>
     <p id="roomStatus" role="status">你是${sideName(s)}　·　${status}　·　${n.watchers} 人观战</p>
     ${locked?'<div class="line"></div><p>你已准备好，双方准备后自动开始。</p>':`
-    <div class="row lords">${[0,1].map(i=>`<button data-lord="${i}" aria-pressed="${i===n.lord}">${lord(i,'room'+i)}${creatures[i].name}<small>${creatures[i].skill} · ${i?3:2} 星能</small></button>`).join('')}</div>
+    <div class="row lords">${lordIds.map(i=>`<button data-lord="${i}" aria-pressed="${i===n.lord}">${lord(i,'room'+i)}${creatures[i].name}<small>${creatures[i].skill} · ${RULE.lordCost} 星能</small></button>`).join('')}</div>
     <label class="row decks">出战牌组<select id="roomDeck">${[...Object.keys(recipes),'我的蓝方牌组','我的赤方牌组'].map(name=>`<option ${name===n.deck?'selected':''}>${name}</option>`).join('')}</select>24 张</label>
     <button class="primary" id="readyRoom">确认出战</button>`}
     <small>请用同一浏览器重连，房间闲置 24 小时后关闭。</small>`);
