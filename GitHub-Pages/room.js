@@ -3,6 +3,11 @@
 const publicServer = location.hostname.endsWith('.workers.dev') ? 'wss://'+location.host :
   location.origin==='https://fengchenqwq.github.io' ? 'wss://stargrid-duel.stargrid-duel.workers.dev' : '';
 const roomHost = ['localhost','127.0.0.1'].includes(location.hostname) ? 'ws://'+location.host : publicServer;
+// 只有正式站使用受信任的备用入口。邀请链接和本地存储都不能指定服务器地址。
+const relayHost = 'wss://stargrid-duel-rooms.pages.dev';
+const roomRoutes = [roomHost];
+if (relayHost && location.origin==='https://fengchenqwq.github.io') roomRoutes.unshift(relayHost);
+const routeKey = 'stargrid.preferredRoute';
 const roomBox = $('room');
 const codePattern = /^[A-HJ-NP-Z2-9]{8}$/;
 const randomText = (size, alphabet) => Array.from(crypto.getRandomValues(new Uint8Array(size)), n=>alphabet[n%alphabet.length]).join('');
@@ -37,7 +42,8 @@ function openRooms(code='', message='') {
 }
 function enterRoom(code, create=false) {
   const key=saved(sessionKey(code))||randomText(32,'0123456789abcdef');
-  net={code,key,create,connected:false,pending:false,attempt:0,queue:Promise.resolve(),deck:'连携',lord:0,online:[],again:[]};
+  const route=roomRoutes.length===2 && saved(routeKey)==='1'?1:0;
+  net={code,key,create,route,connected:false,pending:false,attempt:0,queue:Promise.resolve(),deck:'连携',lord:0,online:[],again:[]};
   try {localStorage.setItem(sessionKey(code),key)} catch {}
   history.replaceState(null,'','#room='+code);
   roomPanel('<h2>正在进入房间</h2><p id="roomStatus">连接中…</p>');
@@ -55,12 +61,38 @@ function leaveRoom() {
 }
 function connectRoom(n) {
   if (net!==n) return;
-  const ws=n.ws=new WebSocket(roomHost+'/room/'+n.code);
+  let ws, received=false;
+  // 一次只向一个入口发送座位凭据，避免两个连接相互替换。
+  const retry=()=>{
+    if(net!==n)return;
+    clearInterval(n.heartbeat);clearTimeout(n.timeout);
+    n.connected=false;n.pending=false;
+    if(n.inGame&&!playing) render();
+    const switching=!received&&roomRoutes.length>1;
+    if(switching)n.route=(n.route+1)%roomRoutes.length;
+    if(++n.attempt>(n.inGame?6:4)){
+      const creating=n.create,code=n.code;
+      home();
+      openRooms(creating?'':code,'游戏网页已打开，但房间服务连接失败。请切换 Wi-Fi 或移动网络，再用浏览器重试。');
+      if(creating){$('createRoom').textContent='重试创建房间';$('createRoom').onclick=()=>enterRoom(code,true)}
+      return;
+    }
+    if($('roomStatus'))$('roomStatus').textContent=switching?'正在切换房间线路…':'连接中断，正在重连…';
+    n.retry=setTimeout(()=>connectRoom(n),switching&&n.attempt===1?50:Math.min(4000,500*2**n.attempt));
+  };
+  try {ws=n.ws=new WebSocket(roomRoutes[n.route]+'/room/'+n.code)} catch {retry();return}
   const current=()=>net===n&&n.ws===ws;
-  const expire=()=>{clearTimeout(n.timeout);n.timeout=setTimeout(()=>ws.close(),12000)};
-  expire();
+  const expire=(delay=12000)=>{
+    clearTimeout(n.timeout);
+    n.timeout=setTimeout(()=>{
+      if(!current())return;
+      n.ws=null; ws.close(); retry();
+    },delay);
+  };
+  expire(roomRoutes.length>1&&n.attempt<2?4500:10000);
   ws.onopen=()=>{
     if (!current()) return ws.close();
+    expire(10000);
     ws.send(JSON.stringify({type:'hello',key:n.key,create:n.create}));
     n.heartbeat=setInterval(()=>{if (ws.readyState===1){ws.send('ping');expire()}},20000);
   };
@@ -69,23 +101,17 @@ function connectRoom(n) {
     clearTimeout(n.timeout);
     if(e.data==='pong')return;
     const data=JSON.parse(e.data);
+    received=true;
     n.queue=n.queue.then(async()=>{
       if(!current()||(!data.fatal&&ws.readyState!==1))return;
       if(data.fatal){home();openRooms('',data.error);return}
       n.connected=true;n.attempt=0;n.create=false;n.pending=false;
       if(data.error){if(n.inGame){clearPick();render();$('hint').textContent=data.error}else $('roomStatus').textContent=data.error;return}
-      try{localStorage.setItem('stargrid.lastRoom',n.code)}catch{}
+      try{localStorage.setItem('stargrid.lastRoom',n.code);localStorage.setItem(routeKey,String(n.route))}catch{}
       await applyRoom(data);
     }).catch(err=>{console.error(err);if(current())ws.close()});
   };
-  ws.onclose=()=>{
-    if(!current())return;
-    clearInterval(n.heartbeat);clearTimeout(n.timeout);n.connected=false;n.pending=false;
-    if(n.inGame&&!playing) render();
-    else if($('roomStatus')) $('roomStatus').textContent='连接中断，正在重连…';
-    if(++n.attempt>5){home();openRooms(n.code,'暂时无法连接。请检查网络后重新加入。');return}
-    n.retry=setTimeout(()=>connectRoom(n),Math.min(8000,500*2**n.attempt));
-  };
+  ws.onclose=()=>{if(current())retry()};
 }
 function sendRoom(msg) {
   if (!net?.connected||net.pending||net.ws.readyState!==1)return;
