@@ -1,13 +1,13 @@
 from playwright.sync_api import sync_playwright
 import os
 from pathlib import Path
-url='http://127.0.0.1:8787/'
+url=os.environ.get('STARGRID_URL','http://127.0.0.1:8787/').rstrip('/')+'/'
 errors=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='msedge',headless=True)
     def page(width=1280,height=800):
         tab=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
-        tab.set_default_timeout(5000)
+        tab.set_default_timeout(20000 if url.startswith('https:') else 5000)
         tab.on('pageerror',lambda e: (print('JS',e),errors.append(str(e))))
         tab.on('console',lambda e: print(e.text) if e.type=='error' else None)
         return tab
@@ -20,6 +20,7 @@ with sync_playwright() as p:
     a.click('[data-lord="0"]');a.select_option('#roomDeck','坚守');a.click('#readyRoom');b.click('#readyRoom')
     for t in (a,b):t.wait_for_function('G?.phase==="setup"')
     first=a.evaluate('G.first');x,y=[a,b][first],[b,a][first];assert y.is_disabled('#end')
+    print('双方已通过邀请链接加入',url, a.evaluate('roomHost'))
     assert a.evaluate('G.players[0].leader.id')==0 and b.evaluate('G.players[1].leader.id')==1
     assert x.evaluate('G.players[1-viewer()].leader.id===undefined && G.players[1-viewer()].hand.every(c=>c===null)')
     def place(t,i):
@@ -37,7 +38,8 @@ with sync_playwright() as p:
         x.click(f'#tray [data-pos="{move["from"]}"]');x.click('[data-cmd="cover"]');x.click(f'#board [data-pos="{move["to"]}"]')
         y.wait_for_function(f'G.grid[{move["to"]}]?.hidden && !playing');assert y.evaluate(f'G.grid[{move["to"]}]')==dict(hidden=True,side=first)
     y.click('#restart');y.get_by_text('认输',exact=True).click();y.get_by_text('确认认输',exact=True).click()
-    x.wait_for_function('G.phase==="over"');assert x.inner_text('#modal h2')=='胜利';assert y.inner_text('#modal h2')=='惜败'
+    for t in (x,y):t.wait_for_function('G.phase==="over" && document.querySelector("#modal[open]")')
+    assert x.inner_text('#modal h2')=='胜利';assert y.inner_text('#modal h2')=='惜败'
     x.locator('#modal button').first.click();y.get_by_text('接受再战',exact=True).click()
     for t in (a,b):t.click('#readyRoom')
     x.wait_for_function('G?.phase==="setup"');assert x.evaluate('G.first')!=first

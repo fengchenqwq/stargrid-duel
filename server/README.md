@@ -2,6 +2,18 @@
 
 本分支的游戏入口为 `GitHub-Pages/index.html`，联机服务在 `server/`。仓库根目录的旧版网页仅用于保留原站。直接双击页面可以玩本地模式，联网需要房间服务。
 
+## 公网入口与验证
+
+2026-12-18 已发布至 [GitHub Pages](https://fengchenqwq.github.io/stargrid-duel/) 和 [Cloudflare Worker](https://stargrid-duel.stargrid-duel.workers.dev/)。两个入口都连接同一个房间服务。使用同一台电脑上的两个独立 Edge 浏览器环境，分别从两个入口完成了公网联机验证。尚未验证不同运营商的网络互通与长时间休眠恢复。
+
+从仓库根目录运行 PowerShell 命令可以重新验证正式站。此操作会创建一个临时测试房间。
+
+```powershell
+$env:STARGRID_URL = 'https://fengchenqwq.github.io/stargrid-duel/'
+python server/browser_test.py
+$env:STARGRID_URL = $null
+```
+
 ## 本机验证
 
 从仓库根目录运行以下命令。联调服务使用 Python 的 aiohttp 和 Node.js，浏览器验证另需 Python Playwright 和 Edge。
@@ -22,7 +34,7 @@ python server/local.py
 
 `wrangler.toml` 配置静态目录 `../GitHub-Pages`、`ROOMS` 绑定和 `DuelRoom` 的 SQLite 迁移。Worker 仅接管 `/room/*`，网页在 workers.dev 域名下使用同源 WebSocket。构建脚本从正式网页提取规则，更新规则时需重新构建并部署。若账号已有同名 Worker，请先核对归属和用途。
 
-部署后先从 Worker 网站实测两台设备。检查创建房间、复制邀请、手输房号、各自准备、刷新恢复、掉线提示、认输与再战。确认可用后再将 `GitHub-Pages/room.js` 中 `publicServer` 的空字符串替换为已验证的 `wss://` 服务地址，把 `GitHub-Pages/` 下的三个文件定向发布到 `main` 根目录。不要直接把整个联机分支合并到 Pages 根目录。GitHub Pages 与 Worker 网站的座位保存在各自域名下，重连请用原链接。
+部署后先从 Worker 网站验证联机。检查创建房间、复制邀请、手输房号、各自准备、刷新恢复、掉线提示、认输与再战。`GitHub-Pages/room.js` 中的 `publicServer` 已配置正式站的房间服务。若更换 Worker 域名，先更新对应地址并验证。发布时把 `GitHub-Pages/` 下的三个文件定向发布到 `main` 根目录。不要直接把整个联机分支合并到 Pages 根目录。GitHub Pages 与 Worker 网站的座位保存在各自域名下，重连请用原链接。
 
 ## 房间约定
 

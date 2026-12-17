@@ -1,6 +1,7 @@
 'use strict';
 // 仅允许受信任的服务端接收玩家身份，不从邀请链接读取服务器地址。
-const publicServer = location.hostname.endsWith('.workers.dev') ? 'wss://'+location.host : '';
+const publicServer = location.hostname.endsWith('.workers.dev') ? 'wss://'+location.host :
+  location.origin==='https://fengchenqwq.github.io' ? 'wss://stargrid-duel.stargrid-duel.workers.dev' : '';
 const roomHost = ['localhost','127.0.0.1'].includes(location.hostname) ? 'ws://'+location.host : publicServer;
 const roomBox = $('room');
 const codePattern = /^[A-HJ-NP-Z2-9]{8}$/;
