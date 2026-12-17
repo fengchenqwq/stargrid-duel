@@ -51,7 +51,7 @@ main{display:grid;grid-template-columns:var(--side) var(--size) var(--side);gap:
 #forge .strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:13px 20px}#forge .strip b{font:700 23px var(--serif);color:#ffe4aa;letter-spacing:.15em;margin-right:auto}#forge .line{padding-top:0;font-size:13px;color:#d0d8e0}#forge .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 20px 18px}#forge .entry{position:relative;display:grid;grid-template-columns:35% 1fr;gap:10px;background:linear-gradient(105deg,var(--ink),#09182b 92%);border:1px solid #c8b48548;min-width:0;align-items:center;text-align:left;overflow:hidden}#forge .entry svg{width:100%;height:100%;min-height:112px;display:block}#forge .entry>div{padding:8px 6px 8px 0}#forge .entry strong{font:700 17px var(--serif);color:var(--tone)}#forge small{display:block;font-size:12px;margin:3px 0 6px;color:#d4dce9}#forge .adjust{display:flex;align-items:center;gap:10px;font:18px Georgia}#forge .adjust button{font-size:19px;padding:2px 10px;min-width:34px}#forge button.inspect{padding:0;min-height:0;background:none;border:0;color:var(--tone);font-size:12px;margin-left:7px;text-decoration:underline;text-underline-offset:3px}#forge .foot{position:sticky;bottom:0;background:#091626f7;border-top:1px solid #c6a86588;justify-content:space-between}#forge #saveDeck{background:#f2d297;color:#241b13;font-weight:700;padding-inline:20px}#deckNote{font-size:14px;line-height:1.65;text-align:left}#deckNote em{font:700 21px Georgia;color:#80eeee;margin-right:10px}.spellMark{position:absolute;bottom:3%;width:100%;left:0;color:#f2ce8e;font-size:10cqw;text-align:center}.guardMark{position:absolute;top:4%;left:4%;font-size:clamp(9px,11cqw,14px);background:#0a263e;color:#affff3;padding:1px 4px;border:1px solid #83e2d0;border-radius:3px}#album .pages{grid-template-columns:repeat(6,1fr)}#album .pages svg{max-width:44px}
 @media(max-width:820px){#forge .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){#forge .shelf{grid-template-columns:1fr;padding:0 10px 10px}#forge .strip{padding:10px;gap:5px}#forge .strip b{font-size:17px}#forge .strip button{padding:5px 8px}#forge .entry{grid-template-columns:95px 1fr}#forge .entry svg{min-height:92px}#forge .entry>div{padding:4px}#forge .foot{font-size:12px}#deckNote{font-size:12px}#forge #saveDeck{padding:6px 10px}#crest{margin-top:19svh}#menuTools{gap:12px;font-size:13px}}@media(max-height:500px){#crest{margin-top:0}#crest p{margin:1vh 0}#menuTools{margin-top:0}}
 #album .abilityBox{display:grid;gap:8px;font-size:14px;line-height:1.62;margin:14px 0 19px;text-align:left}#album .abilityBox div{border-left:2px solid var(--accent);padding:4px 10px;background:#03102561}#album .abilityBox b{color:#f6d899}#album .abilityBox .entryTip{color:#b7d6ed;border:0;font-size:13px}.guardMark.mist{background:#251c47;color:#e8d8ff;border-color:#c9a2ff}#tray .card:not(.opening) small{font-size:9.2cqw;letter-spacing:0;white-space:nowrap}#forge .entry small{line-height:1.5}
-#forge .entry small{font-size:11px}#forge .line span{font-size:12px}#tray .card:not(.opening) small{font-size:8.4cqw}#album .pages{gap:5px}#album .pages svg{max-width:38px}.cell.cutOff{box-shadow:inset 0 0 0 1px #f1a57977}.blockedText{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(10px,13cqw,15px);white-space:nowrap;color:#ffd6b0;background:#401f20dc;padding:2px 6px;border-radius:3px;pointer-events:none}</style><link rel="stylesheet" href="room.css"></head><body class="home"><div id="fx" aria-hidden="true"></div><section id="lobby" aria-label="主菜单"><div class="seal"></div><div class="moon"></div><div id="motes"></div><div class="hero a" id="frost"></div><div class="hero b" id="ember"></div><div id="crest"><div class="chapter">全域布阵</div><h2>星契棋阵</h2><p>月蚀将至，十六格间定胜负</p><button id="solo">人机对决</button><button id="friends">好友对战</button><button id="duo">同屏双人</button><button id="buildDeck">战术组牌</button><div id="menuTools"><button id="openBook">星契绘卷</button><button id="demo">战斗预演</button><button id="menuSound">音效关</button><button id="how">玩法</button></div></div></section>
+#forge .entry small{font-size:11px}#forge .line span{font-size:12px}#tray .card:not(.opening) small{font-size:8.4cqw}#album .pages{gap:5px}#album .pages svg{max-width:38px}.cell.cutOff{box-shadow:inset 0 0 0 1px #f1a57977}.blockedText{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(10px,13cqw,15px);white-space:nowrap;color:#ffd6b0;background:#401f20dc;padding:2px 6px;border-radius:3px;pointer-events:none}</style><link rel="stylesheet" href="room.css?v=112"></head><body class="home"><div id="fx" aria-hidden="true"></div><section id="lobby" aria-label="主菜单"><div class="seal"></div><div class="moon"></div><div id="motes"></div><div class="hero a" id="frost"></div><div class="hero b" id="ember"></div><div id="crest"><div class="chapter">全域布阵</div><h2>星契棋阵</h2><p>月蚀将至，十六格间定胜负</p><button id="solo">人机对决</button><button id="friends">好友对战</button><button id="duo">同屏双人</button><button id="buildDeck">战术组牌</button><div id="menuTools"><button id="openBook">星契绘卷</button><button id="demo">战斗预演</button><button id="menuSound">音效关</button><button id="how">玩法</button></div></div></section>
 <canvas id="sky" aria-hidden="true"></canvas><header><h1><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="30" cy="30" r="21"/><path d="M30 1 38 22 59 30 38 38 30 59 22 38 1 30 22 22Z M11 11 30 18 49 11 42 30 49 49 30 42 11 49 18 30Z"/><path d="m30 9 4 17 15 4-15 4-4 17-4-17-15-4 15-4Z" fill="currentColor"/></svg>星契棋阵</h1><div id="turn" aria-live="polite"></div><nav class="tools"><button id="journal" aria-label="战报" title="战报"></button><button id="sound" aria-label="音效"></button><button id="guide" aria-label="玩法说明"></button><button id="restart" aria-label="新对局"></button></nav></header>
 <main><section class="rail" id="seats"></section><section id="board" aria-label="四乘四战场"></section><aside class="rail right"><div class="panel readout"><div class="heading" id="detail"></div><p class="hint" id="hint" aria-live="polite"></p><div id="commands"></div><div class="rule">✦</div><div class="heading" id="record"></div><div id="log" tabindex="0"></div></div><button id="end"></button></aside></main><section id="tray" aria-label="手牌"></section><dialog id="forge" aria-label="战术组牌"></dialog><dialog id="album" aria-label="星契绘卷"></dialog><dialog id="modal"></dialog><dialog id="room" aria-label="好友对战"></dialog>
 <script>
@@ -92,7 +92,7 @@ const creatures=[
  ['踏雪貂',2,2,2,'雪迹','主动移动后若与己方君主正交相邻，自身获得星盾。被击退不触发。','c5f8ff 6283c5 2e4476 fffbe1','fox',['速攻'],'移动后','trail'],
  ['巡夜隼',2,2,3,'戒备','敌方从手牌明置召唤英雄时，自身获得星盾，不叠加。盖下和翻开不触发。','ffb28b ca543e 692443 fff0a4','raven',[],'敌方召唤','alert']
 ].map(([name,cost,atk,hp,skill,text,palette,shape,traits=[],trigger='主动',effect],id)=>({name,cost,atk,hp,skill,text,palette:palette.split(' ').map(x=>'#'+x),shape,id,spell:trigger==='施放',traits,trigger,effect,desc:id<2?text:(traits.length?traits.join('、')+' · ':'')+trigger+'「'+skill+'」：'+text}));
-const traitInfo={速攻:'明置后立即行动，盖牌及翻牌不获得行动。',远射:'隔一空格直线攻击免还击，贴身按近战结算。',隐匿:'明置或主动翻开后，敌方不能选为目标。主动攻击或下个己方回合开始解除。',坚甲:'受普攻和还击减伤 1，最低 1；焰击减伤 1。',破甲:'伤害无视坚甲。',突进:'移动后主动攻击伤害 +1，还击不加成。',嘲讽:'正交相邻的敌方英雄普攻只能选相邻的嘲讽单位。',亡语:'阵亡时结算专属技能，盖牌被击杀也触发。'};
+const traitInfo={速攻:'明置后立即行动。盖下当回合休整，主动揭牌不重置行动。',远射:'隔一空格直线攻击免还击，贴身按近战结算。',隐匿:'明置或主动翻开后，敌方不能选为目标。主动攻击或下个己方回合开始解除。',坚甲:'受普攻和还击减伤 1，最低 1；焰击减伤 1。',破甲:'伤害无视坚甲。',突进:'移动后主动攻击伤害 +1，还击不加成。',嘲讽:'正交相邻的敌方英雄普攻只能选相邻的嘲讽单位。',亡语:'阵亡时结算专属技能，盖牌被击杀也触发。'};
 const hasTrait=(u,key)=>!!u?.traits?.includes(key);
 const entryTip='明置或主动翻开触发；盖下或被攻击揭开不触发。';
 function beastLabel(t){return t.traits.length?t.traits.join('·'):t.spell?'法术':t.trigger}
@@ -168,6 +168,7 @@ const sigils=['M0 -52Q-58 10 -24 31Q0 55 24 31Q58 10 0 -52ZM-13 8L0 -13L14 8L0 2
 const legends=[['晨露鹤','晓汀','玉露','天亮之前，长喙接住第一滴晨露。'],['暮钟熊','铜铃渡','守夜','钟声一响，它便守在王座旁。'],['棘背蜥','碎石岭','棘浪','断裂的鳞片下，生出了更尖的刺。'],['引魂蝶','归灯谷','引灯','每一盏离去的灯，都留下一缕微光。'],['踏雪貂','白林径','踏雪','雪线绕回王旗，脚印结成薄冰。'],['巡夜隼','赤烽台','瞭望','在新兵落地前，烽火已经亮起。']];
 folio.push(...legends);
 function painting(id,tag){
+ if(id===bonus.id)return '<svg class="painting" viewBox="0 0 220 248" aria-hidden="true"><rect width="220" height="248" fill="#241b47"/><g fill="none" stroke="#eec97f" transform="translate(110 106)"><circle r="79"/><circle r="68" stroke-dasharray="2 7"/><path d="M0-92 19-25 75 0 19 25 0 92-19 25-75 0-19-25Z" fill="#c7884e"/><path d="M0-56 26 0 0 56-26 0Z" fill="#fff2be"/></g></svg>';
  const [n,land,move,lore,plume,torso,stripe,ruff,x,y,w,angle]=folio[id-2], [a,b,c,d]=creatures[id].palette,ink='#11152a';
  const draw=(path,f,st='none',sw=1)=>'<path d="'+path+'" fill="'+f+'" stroke="'+st+'" stroke-width="'+sw+'" stroke-linejoin="round"/>',orb=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',paint=k=>'url(#'+tag+k+')';
  let body='<defs><linearGradient id="'+tag+'sky" x2=".22" y2="1"><stop stop-color="'+ink+'"/><stop offset=".4" stop-color="'+c+'"/><stop offset=".82" stop-color="'+a+'"/><stop offset="1" stop-color="'+ink+'"/></linearGradient><linearGradient id="'+tag+'fur" x2=".76" y2="1"><stop stop-color="'+a+'"/><stop offset=".4" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs><rect width="220" height="248" fill="'+paint('sky')+'"/>';
@@ -192,8 +193,10 @@ const dist=(a,b)=>Math.abs(a%4-b%4)+Math.abs((a>>2)-(b>>2));
 const coord=i=>'ABCD'[i%4]+(4-(i>>2));
 
 // V0.2：每张手牌以独立实例编号参与洗牌、换牌与行动校验。
-const RULE={limit:6,covers:2,shield:2,flame:3,storm:11,max:7};
-const pool=creatures.slice(2),card=uid=>pool[uid%pool.length];
+const RULE={limit:6,covers:2,shield:2,flame:3,storm:11,max:10,flip:1};
+// 后手奖励不进入可组牌池，实例号独立于双方普通牌与君主。
+const BONUS_UID=180,bonus={id:-2,name:'星能',cost:0,spell:true,traits:[],skill:'本回合 +1',desc:'本回合获得 1 点星能，最多 10 点。可留到以后使用。',palette:['#fff2b0','#e1ac49','#533878','#fffadf']};
+const pool=creatures.slice(2),card=uid=>uid===BONUS_UID?bonus:pool[uid%pool.length];
 const recipes={均衡:[2,2,2,2,2,2,2,2,2,2,2,2],坚守:[1,3,3,3,1,1,2,1,3,2,3,1],快攻:[3,2,1,1,3,3,1,3,1,2,1,3],经典:[3,3,3,3,3,3,3,3,0,0,0,0]};
 for(const list of Object.values(recipes))while(list.length<pool.length)list.push(0);
 recipes.连携=[1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2];
@@ -205,7 +208,7 @@ function makeDeck(s){return decks[s].flatMap((n,i)=>Array.from({length:n},(_,cop
 function random(stream){let x=stream.state=(Math.imul(1664525,stream.state)+1013904223)>>>0;return x/4294967296}
 function shuffle(p){for(let i=p.deck.length-1;i>0;i--){let j=Math.floor(random(p)*(i+1));[p.deck[i],p.deck[j]]=[p.deck[j],p.deck[i]]}}
 function fresh(mode,seed=crypto.getRandomValues(new Uint32Array(1))[0],first=(seed>>>15)&1){
- const players=[0,1].map(s=>{const p={state:(seed^(s?0x8192649:0x191ab5))>>>0,leader:{...creatures[s],side:s,uid:200+s,moved:false,used:false},mana:2,max:2,hand:[],deck:makeDeck(s),pos:null};shuffle(p);p.hand=p.deck.splice(0,5);return p});
+ const players=[0,1].map(s=>{const p={state:(seed^(s?0x8192649:0x191ab5))>>>0,leader:{...creatures[s],side:s,uid:200+s,moved:false,used:false},mana:0,max:0,hand:[],deck:makeDeck(s),pos:null};shuffle(p);p.hand=p.deck.splice(0,5);return p});
  return {mode,seed,first,side:first,round:1,phase:'setup',players,grid:Array(16).fill(null),winner:null,log:[],serial:0,last:-1,ai:[{state:seed^7381},{state:seed^93473}],history:[]};
 }
 let G;
@@ -222,7 +225,10 @@ function setup(s,swaps,pos){
  const old=p.hand.slice();for(const x of swaps)p.hand[old.indexOf(x)]=p.deck.pop();p.deck.push(...swaps);shuffle(p);p.pos=pos;G.history.push({s,lord:p.leader.id,swaps:swaps.slice(),pos});G.serial++;
  G.grid[pos]=p.leader;note(sideName(s)+'君主落位 · '+coord(pos));
  if(G.players[1-s].pos===null){G.side=1-s;return true}
- G.phase='battle';G.side=G.first;note('君主亮相 · '+sideName(G.side)+'先手');return true;
+ G.phase='battle';G.side=G.first;
+ for(const player of G.players)player.mana=player.max=1;
+ G.players[1-G.first].hand.push(BONUS_UID);
+ note('君主亮相 · '+sideName(G.side)+'先手');return true;
 }
 function botSetup(s){
  const rng=G.ai[s],hand=G.players[s].hand,enemy=leaderAt(G.grid,1-s);
@@ -281,12 +287,18 @@ const healing=u=>Math.min(3,creatures[u.id].hp-u.hp);
 function actions(v){
  const {s,grid:a,mana,hand,serial}=v,all=[];const add=(kind,from,to)=>all.push({kind,from,to,serial,s});const covers=a.filter(u=>u&&u.side===s&&u.hidden).length,home=leaderAt(a,s);
  for(const uid of hand){const c=card(uid);if(c.cost>mana)continue;
+ if(uid===BONUS_UID){if(mana<RULE.max)add('boost',-1-uid,home);continue}
  if(c.spell){for(const j of cells){const t=a[j];if(!t||t.hidden||t.side!==s&&t.stealth)continue;
   if(c.id===12&&t.side===s&&healing(t)>0||c.id===13&&t.side!==s&&t.id>=2&&pushTo(home,j,a)>=0)add('cast',-1-uid,j)
  }continue}
  for(const j of cells)if(range(a,s,j,home)){add('play',-1-uid,j);if(covers<RULE.covers)add('cover',-1-uid,j)}}
- for(const i of cells){const u=a[i];if(!u||u.side!==s||u.used)continue;if(u.hidden){add('flip',i,i);continue}
-  const forced=guards(a,i);for(const j of cells){const t=a[j],d=dist(i,j);if(!u.moved&&!t&&d===1)add('move',i,j);else if(u.atk>0&&t&&t.side!==s&&!t.stealth&&(!forced.length||forced.includes(j))&&canHit(u,i,j,a))add('attack',i,j);else if(u.id===1&&mana>=RULE.flame&&t&&t.side!==s&&!t.hidden&&!t.stealth&&t.id>=2&&d<=2)add('flame',i,j);else if(u.id===0&&mana>=RULE.shield&&t&&t.side===s&&!t.hidden&&!t.shield&&d<=1)add('shield',i,j)}
+ for(const i of cells){const u=a[i];if(!u||u.side!==s||u.used)continue;if(u.hidden&&mana>=RULE.flip)add('flip',i,i);
+  const forced=guards(a,i);for(const j of cells){const t=a[j],d=dist(i,j);if(!u.moved&&d===1){
+   if(!t)add('move',i,j);
+   else if(t.side===s&&!t.moved&&!t.used)add('swap',i,j);
+  }
+  if(u.hidden)continue;
+  if(u.atk>0&&t&&t.side!==s&&!t.stealth&&(!forced.length||forced.includes(j))&&canHit(u,i,j,a))add('attack',i,j);else if(u.id===1&&mana>=RULE.flame&&t&&t.side!==s&&!t.hidden&&!t.stealth&&t.id>=2&&d<=2)add('flame',i,j);else if(u.id===0&&mana>=RULE.shield&&t&&t.side===s&&!t.hidden&&!t.shield&&d<=1)add('shield',i,j)}
  }add('end',-200,-200);return all;
 }
 // 只在明确的战斗事件上结算技能。揭开暗牌本身不等于登场。
@@ -326,7 +338,7 @@ function advance(){
   if(!hp[0]&&!hp[1]){const scores=[0,0];for(const u of G.grid)if(u&&u.id>=2){u.hidden=false;scores[u.side]+=u.hp}note('场面生命 · 蓝 '+scores[0]+' : '+scores[1]+' 赤');return conclude(scores[0]===scores[1]?2:scores[0]>scores[1]?0:1)}
   if(!hp[0]||!hp[1])return conclude(hp[0]?0:1);
  }
- const p=G.players[G.side];p.mana=p.max=Math.min(RULE.max,G.round+1);if(G.round>1)draw(p);
+ const p=G.players[G.side];p.mana=p.max=Math.min(RULE.max,G.round);if(G.round>1)draw(p);
  for(const u of G.grid)if(u&&u.side===G.side){u.moved=false;u.used=false;u.entered=false;u.stealth=false;u.shield=false}
  notifySide(G.side,'回合开始');
  note('第 '+G.round+' 轮 · '+sideName(G.side)+'行动');
@@ -335,6 +347,7 @@ function resolve(m){
  if(G.phase!=='battle'||!m||m.serial!==G.serial||m.s!==G.side||!actions(sight(G.side)).some(x=>x.from===m.from&&x.to===m.to&&x.kind===m.kind))return false;
  const {from:i,to:j,kind:k}=m,s=G.side,p=G.players[s],a=G.grid,u=a[i],t=a[j];G.history.push({...m});G.serial++;G.last=j;
  if(k==='end'){advance();return true}
+ if(k==='boost'){p.hand.splice(p.hand.indexOf(BONUS_UID),1);p.mana++;note(sideName(s)+' · 本回合星能 +1');return true}
  if(k==='cast'){
   const uid=-1-i,spell=card(uid);p.hand.splice(p.hand.indexOf(uid),1);p.mana-=spell.cost;
   if(spell.id===12){const n=healing(t);t.hp+=n;note('春泉 · '+t.name+' +'+n)}
@@ -345,11 +358,18 @@ function resolve(m){
   const uid=-1-i,c=card(uid),hidden=k==='cover';p.hand.splice(p.hand.indexOf(uid),1);p.mana-=c.cost;
   a[j]={...c,uid,side:s,hidden,moved:false,entered:true,used:hidden||!hasTrait(c,'速攻')};note(sideName(s)+(hidden?'暗置':'召唤'+c.name)+' · '+coord(j)+'  −'+c.cost+' 星能');if(!hidden){arrive(a[j]);notifySide(1-s,'敌方召唤')}return true;
  }
- if(k==='move'){u.moved=true;a[j]=u;a[i]=null;note(u.name+' '+coord(i)+' → '+coord(j));triggerSkill(u,'移动后');return true}
+ if(k==='move'||k==='swap'){
+  a[i]=t;a[j]=u;u.moved=true;if(t)t.moved=true;
+  if(u.id<2)p.pos=j;if(t&&t.id<2)p.pos=i;
+  note((t?'友军换位':u.hidden?'盖牌':u.name)+' '+coord(i)+(t?' ⇄ ':' → ')+coord(j));
+  for(const piece of [u,t])if(piece&&!piece.hidden)triggerSkill(piece,'移动后');
+  return true;
+ }
+ if(k==='flip'){p.mana-=RULE.flip;u.hidden=false;note('主动揭牌 · '+u.name+' −1 星能');arrive(u);return true}
  u.used=true;
  if(k==='flame'){const n=flameDamage(t);p.mana-=RULE.flame;t.shield=false;t.hp-=n;note(u.name+' 焰击 → '+t.name+' −'+n);hurt(t,n);removeDead(j);return true}
  if(k==='shield'){p.mana-=RULE.shield;t.shield=true;note(t.name+' 获得星盾');return true}
- if(k==='flip'){u.hidden=false;note('主动翻开 · '+u.name);arrive(u);return true}
+
  u.stealth=false;if(t.hidden){t.hidden=false;note(coord(j)+' 揭牌 · '+t.name);triggerSkill(t,'被攻击揭开',{attacker:u});if(u.hp<=0){removeDead(i);return true}}
  clash(i,j);return true;
 }
@@ -361,12 +381,16 @@ function decide(v,rng){
   if(k==='attack'){
    if(t.hidden)score=u.id<2&&u.hp===1?-20:65-u.atk;
    else {const hit=damage(u,t,true),fatal=hit>=t.hp,loss=exchange(u,t,i,j).incoming,dies=loss>=u.hp;score=90+hit*3-loss*4-(dies?(fatal?10:105):0)+(t.id<2?(fatal?999:24):fatal?14+t.atk:0)+(dist(home,j)===1?7:0)}
-  }else if(k==='cast')score=u.id===12?(t.id<2&&t.hp<6?95:healing(t)*6+(t.id<2?6:t.atk)):dist(home,j)===1?25+t.atk:1;
+  }else if(k==='boost'){
+    const extra=actions({...v,mana:v.mana+1,hand:v.hand.filter(id=>id!==BONUS_UID)});
+    score=extra.some(x=>x.from<0&&x.kind!=='end'&&card(-1-x.from).cost===v.mana+1||x.kind==='flip'&&!v.mana||RULE[x.kind]===v.mana+1)?12:-1;
+   }else if(k==='cast')score=u.id===12?(t.id<2&&t.hp<6?95:healing(t)*6+(t.id<2?6:t.atk)):dist(home,j)===1?25+t.atk:1;
   else if(k==='flame'){const n=flameDamage(t);score=n>=t.hp?105+t.atk:n?10+n*5+t.atk:-3}
   else if(k==='flip')score=55;
   else if(k!=='end'){
    const near=dist(j,enemy),risk=foes.reduce((n,f)=>n+(canHit(a[f],f,j,a)?a[f].atk:0),0),threat=foes.filter(f=>canHit(u,j,f,a)).length;
    if(k==='shield')score=risk&&t.id<2&&t.hp<=risk+1?85:risk?1:-1;
+   else if(k==='swap')score=u.id>=2&&t.id<2&&near<dist(i,enemy)?5:-2;
    else if(k==='move')score=u.id<2?(risk?-12:dist(i,enemy)>near?2:-4):3*(dist(i,enemy)-near)+threat*3-risk*.7-1;
    else {score=18+u.atk+u.hp*.6-near*1.7+threat*2-risk*.6+(canHit(u,j,enemy,a)?9:0)+(u.id===4&&a[home].hp<19?8:0);
     if(k==='play'&&u.effect==='watch'&&dist(home,j)===1)score+=6;
@@ -381,7 +405,7 @@ function chime(hz){if(!soundOn)return;try{audio=audio||new AudioContext();const 
 function audioLabel(){$('menuSound').textContent=soundOn?'音效开':'音效关';$('sound').innerHTML=icon(soundOn?'sound':'mute')+(soundOn?'音效开':'音效关');$('sound').setAttribute('aria-pressed',soundOn)}
 function stats(u){if(u.spell)return '<div class="spellMark">✦ 法术 ✦</div>';return '<div class="stats"><span>'+icon('sword','blade')+u.atk+'</span><span>'+u.hp+icon('heart','heart')+'</span></div>'}
 function seat(s){const p=G.players[s],hp=p.leader.hp,maxHp=creatures[p.leader.id??0].hp;const masked=G.phase==='setup'&&s!==viewer()&&p.pos===null;
- return '<div class="seat panel '+team(s)+(s===G.side?' active':'')+'"><div class="persona"><div class="portrait">'+(masked?icon('crown'):lord(p.leader.id,'slot'+s))+'</div><div class="profile"><div class="name">'+(masked?'待揭晓':p.leader.name)+'<small>'+(G.mode==='ai'?(s?'电脑':'你'):G.mode==='online'?(s===viewer()?'你 · ':'对手 · ')+sideName(s):sideName(s))+'</small></div><div class="hp">'+icon('heart','heart')+hp+'<small>/ '+maxHp+'</small></div><div class="bar"><div style="width:'+hp/maxHp*100+'%"></div></div></div></div><div class="energy">星能 '+Array.from({length:p.max},(_,i)=>'<i class="gem '+(i>=p.mana?'off':'')+'"></i>').join('')+'<strong>'+p.mana+' / '+p.max+'</strong></div><div class="counts"><span>'+icon('deck')+'牌库 '+p.deck.length+'</span><span>手牌 '+p.hand.length+'</span><div class="backs">'+'<i>✦</i>'.repeat(p.hand.length)+'</div></div></div>';
+ return '<div class="seat panel '+team(s)+(s===G.side?' active':'')+'"><div class="persona"><div class="portrait">'+(masked?icon('crown'):lord(p.leader.id,'slot'+s))+'</div><div class="profile"><div class="name">'+(masked?'待揭晓':p.leader.name)+'<small>'+(G.mode==='ai'?(s?'电脑':'你'):G.mode==='online'&&!net.spectating?(s===viewer()?'你 · ':'对手 · ')+sideName(s):sideName(s))+'</small></div><div class="hp">'+icon('heart','heart')+hp+'<small>/ '+maxHp+'</small></div><div class="bar"><div style="width:'+hp/maxHp*100+'%"></div></div></div></div><div class="energy">星能 '+Array.from({length:Math.max(p.mana,p.max)},(_,i)=>'<i class="gem '+(i>=p.mana?'off':'')+'"></i>').join('')+'<strong>'+p.mana+' / '+Math.max(p.mana,p.max)+'</strong></div><div class="counts"><span>'+icon('deck')+'牌库 '+p.deck.length+'</span><span>手牌 '+p.hand.length+'</span><div class="backs">'+'<i>✦</i>'.repeat(p.hand.length)+'</div></div></div>';
 }
 const inlay='<svg class="inlay" viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M20 1 24 16 39 20 24 24 20 39 16 24 1 20 16 16Z"/><path d="M20 10 22 18 30 20 22 22 20 30 18 22 10 20 18 18Z" fill="currentColor"/><path d="M11 15 15 11M25 11 29 15M29 25 25 29M15 29 11 25"/></svg>';
 function popup(title,content,buttons,mandatory=false){const modal=$('modal');modal.innerHTML='<h2>'+title+'</h2>'+content;modal.oncancel=mandatory?e=>e.preventDefault():null;
@@ -392,7 +416,7 @@ let soundOn=false,audio=null,selected=null,kind='play',swaps=[],spot=null,timer=
 const bot=()=>G.mode==='ai'&&G.side===1&&G.phase==='battle';
 let net=null;
 const viewer=()=>G.mode==='online'?net.s:G.mode==='ai'?0:G.side;
-const waiting=()=>G.mode==='online'&&(!net.connected||net.pending||G.side!==net.s);
+const waiting=()=>G.mode==='online'&&(net.spectating||!net.connected||net.pending||G.side!==net.s);
 function clearPick(){selected=null;kind='play';spot=null;swaps=[];drag=null}
 function cmd(name,label,on=false,off=false){return '<button data-cmd="'+name+'" class="'+(on?'on':'')+'" '+(off?'disabled':'')+'>'+label+'</button>'}
 function boardArt(u,index){
@@ -405,6 +429,7 @@ function drawBoard(v,opts){const pre=G.phase==='setup',home=leaderAt(v.grid,v.s)
  let m=opts.find(x=>x.to===i),deploy=pre&&selected===LEADER_CARD&&emptyCell(v.grid,i),active=selected===i||i===spot;
  let css='cell '+(u?'unit '+team(u.side):'empty')+((i%4+(i>>2))%2?' alt':'')+(active?' pick':'')+(i===G.last?' last':'');
  if(deploy||m)css+=m?.kind==='attack'?' hit':' legal';if(deploy&&v.s)css+=' redDeploy';
+ if(m?.kind==='swap')css+=' exchange';if(m?.kind==='boost')css+=' aim';
  if(m?.kind==='cast')css+=card(-1-selected).id===12?' aim':' fireAim';if(m?.kind==='shield')css+=' aim';if(m?.kind==='flame')css+=' fireAim';
  const unknown=u?.hidden&&u.side!==v.s;
  const blocked=!pre&&!u&&selected<0&&!card(-1-selected).spell&&home>=0&&dist(home,i)===2&&!range(v.grid,v.s,i,home);
@@ -414,8 +439,9 @@ function drawBoard(v,opts){const pre=G.phase==='setup',home=leaderAt(v.grid,v.s)
  if(u.hidden)css+=' secret';if(u.id<2)css+=' monarch';
  if(unknown)face='<span class="backmark">契</span>';
  else {face=boardArt(u,i)+(u.shield?'<i class="sealRing"></i>':'')+stats(u)+(u.id<2?'<div class="crown">'+icon('crown')+'</div>':'')+(u.shield||u.hidden?'<span class="badge">'+(u.hidden?'暗':'盾')+'</span>':'');
- if(!pre&&u.side===G.side){face+='<i class="'+(u.used?'spent':'ready')+'"></i>';if(u.used){css+=' used';if(u.entered&&!u.hidden&&!hasTrait(u,'速攻'))face+='<span class="newborn">休整</span>'}else if(u.moved)face+='<span class="stepped">'+(u.id<2?'已移':charging(u)?'突进':'可攻')+'</span>'}
+ if(!pre&&u.side===G.side){face+='<i class="'+(u.used?'spent':'ready')+'"></i>';if(u.used){css+=' used';if(u.entered&&!u.hidden&&!hasTrait(u,'速攻'))face+='<span class="newborn">休整</span>'}else if(u.moved)face+='<span class="stepped">'+(u.hidden?'已移':u.id<2?'已移':charging(u)?'突进':'可攻')+'</span>'}
  if(u.stealth){label+=' 隐匿';face+='<span class="guardMark mist">隐匿</span>'}if(hasTrait(u,'嘲讽'))face+='<span class="guardMark">嘲讽</span>';
+ if(m?.kind==='swap'||m?.kind==='boost'){const msg=m.kind==='swap'?'⇄ 换位':'星能 +1';label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
  if(m?.kind==='cast'){const msg=card(-1-selected).id===12?'治疗 +'+healing(u):'推至 '+coord(pushTo(home,i,v.grid));label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
  if(m?.kind==='flame'){const msg='焰击 −'+flameDamage(u);label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
  if(m?.kind==='attack'){const msg=prediction(v.grid[selected],u,selected,i);label+=' '+msg;face+='<span class="trade">'+msg+'</span>'}
@@ -428,32 +454,43 @@ function openingCard(p){
  return '<button data-pos="'+LEADER_CARD+'" class="card opening '+(selected===LEADER_CARD?'pick':'')+'" aria-label="君主牌 '+t.name+' 0攻 20血 '+t.skill+'，点击后选择任意空格" title="起始君主 · 不参与换牌 · 0费放置"><span class="avatar">'+lord(t.id,'opening')+'</span><span class="cost">'+icon('crown')+'</span><strong>'+t.name+'</strong><small>君主 · '+t.skill+'</small>'+stats(t)+'</button>';
 }
 function render(){
- const pre=G.phase==='setup',over=G.phase==='over',s=G.side,v=sight(viewer()),p=G.players[v.s],cpu=bot()||waiting(),moves=pre||over||cpu?[]:actions(v),picked=moves.filter(m=>m.from===selected),opts=picked.filter(m=>kind==='play'?['play','move','attack','cast'].includes(m.kind):m.kind===kind);
+ const pre=G.phase==='setup',over=G.phase==='over',s=G.side,watch=net?.spectating,v=watch?{s:null,grid:G.grid}:sight(viewer()),p=G.players[v.s],cpu=bot()||waiting(),moves=pre||over||cpu?[]:actions(v),picked=moves.filter(m=>m.from===selected),opts=picked.filter(m=>kind==='play'?['play','move','swap','attack','cast','boost'].includes(m.kind):m.kind===kind);
  $('turn').className=team(s);$('turn').innerHTML=(pre?'布阵 · '+sideName(G.first)+'先手':'第 '+G.round+' 轮')+'<i></i><b>'+(over?'终局':net?turnLabel():cpu?'电脑行动':G.mode==='local'?sideName(s)+(pre?'准备':'行动'):pre?'选择起点':'你的行动')+'</b>';
  $('seats').innerHTML=seat(1-(net?.s??0))+'<div class="duel">VS</div>'+seat(net?.s??0);drawBoard(v,opts);
- const tray=$('tray');tray.className=pre||p.hand.length===6?'six':'';tray.style.setProperty('--n',pre?6:Math.max(5,p.hand.length));
- tray.innerHTML=p.hand.map(uid=>{const t=card(uid);return '<button data-pos="'+(-1-uid)+'" class="card'+(selected===-1-uid?' pick':'')+(swaps.includes(uid)?' swap pick':'')+(!pre&&p.mana<t.cost?' dim':'')+'" style="--shade:'+t.palette[2]+';--tone:'+t.palette[1]+';--tilt:'+((p.hand.indexOf(uid)-(p.hand.length-1)/2)*2)+'deg;--rise:'+(Math.abs(p.hand.indexOf(uid)-(p.hand.length-1)/2)*2)+'px" title="'+t.name+' · '+t.desc+'" '+(cpu||over?'disabled':'')+'>'+painting(t.id,'hand'+uid)+'<span class="cost">'+t.cost+'</span><strong>'+t.name+'</strong><small>'+beastLabel(t)+' · '+t.skill+'</small>'+stats(t)+'</button>'}).join('')||'<span class="emptyhand">暂无手牌</span>';
- let title='行动指引',hint='点手牌召唤，点君主移动或释放'+p.leader.skill+'。击败敌方君主获胜。',buttons='';
+ const tray=$('tray');
+ let title='行动指引',hint='',buttons='';
+ if(net)$('turn').insertAdjacentHTML('beforeend','<small class="audience">观战 '+net.watchers+'</small>');
+ if(watch){
+  title='观战 · '+(over?resultName():turnLabel());hint=G.log[0]?.[1]||'双方准备就绪，等待布阵。';
+  tray.className='watchTray';tray.innerHTML=G.players.map((player,i)=>'<div class="'+team(i)+'">'+sideName(i)+'　手牌 '+player.hand.length+'　牌库 '+player.deck.length+'</div>').join('');
+ }else{
+ tray.className=pre||p.hand.length===6?'six':'';tray.style.setProperty('--n',pre?6:Math.max(5,p.hand.length));
+ tray.innerHTML=p.hand.map(uid=>{const t=card(uid);return '<button data-pos="'+(-1-uid)+'" class="card'+(selected===-1-uid?' pick':'')+(swaps.includes(uid)?' swap pick':'')+(!pre&&p.mana<t.cost?' dim':'')+'" style="--shade:'+t.palette[2]+';--tone:'+t.palette[1]+';--tilt:'+((p.hand.indexOf(uid)-(p.hand.length-1)/2)*2)+'deg;--rise:'+(Math.abs(p.hand.indexOf(uid)-(p.hand.length-1)/2)*2)+'px" title="'+t.name+' · '+t.desc+'" '+(cpu||over?'disabled':'')+'>'+painting(t.id,'hand'+uid)+'<span class="cost">'+t.cost+'</span><strong>'+t.name+'</strong><small>'+beastLabel(t)+' · '+t.skill+'</small>'+(t===bonus?'':stats(t))+'</button>'}).join('')||'<span class="emptyhand">暂无手牌</span>';
+ hint='点手牌召唤，点君主移动或释放'+p.leader.skill+'。击败敌方君主获胜。';
  if(net&&cpu&&!over){title=turnLabel();hint=!net.connected?'网络连接中断，正在尝试恢复。':!net.online[1-net.s]?'好友暂时离线，重连后可以继续。':pre?'等待好友放置君主。确认后双方都能看见落点。':G.log[0][1]}
  else if(pre){tray.insertAdjacentHTML('afterbegin',openingCard(p));title='君主出阵 · 换牌 '+swaps.length+'/3';hint=(spot!==null?coord(spot)+' 已布阵。':selected===LEADER_CARD?'全盘任选空格，确认后公开。':'点左侧君主牌，全盘任选空格。')+(p.leader.id===0?'星盾 · 2 星能，减伤 1。':'焰击 · 3 星能，伤害 2。')+' 换牌 '+swaps.length+'/3';buttons=net?'':cmd('frostKing','霜狼王',p.leader.id===0)+cmd('emberKing','烬龙王',p.leader.id===1);if(swaps.length)buttons+=cmd('reset','重选')}
  else if(over){title='对局结束';hint=resultName()+' · '+G.log[0][1]}
  else if(cpu){title='赤方行动';hint=G.log[0][1]}
  else if(selected!==null){const hand=selected<0,t=hand?card(-1-selected):v.grid[selected];
  if(hand){title=t.name+' · '+t.skill;const enough=t.cost<=v.mana;
- if(t.spell){title=t.name+' · 法术';hint=(!enough?'星能不足。':!picked.length?'暂无合法目标。':'点亮格施放。')+t.desc}
+ if(t===bonus){title='后手奖励 · 星能';hint=picked.length?t.desc:'星能已达 10 点。';buttons=cmd('boost','使用 · +1 星能',false,!picked.length)}
+ else if(t.spell){title=t.name+' · 法术';hint=(!enough?'星能不足。':!picked.length?'暂无合法目标。':'点亮格施放。')+t.desc}
  else {buttons=cmd('play','明置',kind==='play')+cmd('cover','暗置',kind==='cover',!picked.some(m=>m.kind==='cover'));
- hint=t.name+' · '+(!enough?'星能不足。':!picked.length?'范围内没有空位。':kind==='cover'?(hasTrait(t,'亡语')?'盖牌被打死也会触发亡语。':t.trigger==='登场'?entryTip:t.trigger==='被攻击揭开'?'被攻击揭开时触发焰尾伏击。':'下回合可主动翻开，消耗行动。'):t.desc+(picked.some(m=>m.kind==='cover')?' 点亮格出牌。':' 暗牌已满。'));
+ hint=t.name+' · '+(!enough?'星能不足。':!picked.length?'范围内没有空位。':kind==='cover'?(hasTrait(t,'亡语')?'盖牌被打死也会触发亡语。':t.trigger==='登场'?entryTip:t.trigger==='被攻击揭开'?'被攻击揭开时触发焰尾伏击。':'下回合可花 1 星能揭牌，揭牌后可攻击。'):t.desc+(picked.some(m=>m.kind==='cover')?' 点亮格出牌。':' 暗牌已满。'));
  }}else if(t.hidden&&t.side!==s){title='敌方暗牌';hint='攻击会揭牌，伤害未知。'}
  else {title=t.name+' · '+t.skill;const mine=t.side===s;
  hint=t.name+' · '+(t.shield?'星盾生效。':'')+t.desc;
- if(mine&&t.hidden){buttons=cmd('flip','主动翻牌',false,t.used);hint=t.name+(t.used?' · 下回合可翻牌。':' · 翻开消耗行动。'+t.desc)}
+ if(mine&&t.hidden){buttons=cmd('flip','揭牌 · 1 星能',false,!picked.some(m=>m.kind==='flip'));hint=t.name+(t.used?' · 盖下当回合休整。':(t.moved?' · 已移动。':' · 可移动或与友军换位。')+(v.mana<1?'星能不足，无法揭牌。':'揭牌后可攻击。')+t.desc)}
  else if(mine&&t.used)hint=t.name+(t.entered&&!hasTrait(t,'速攻')?' · 本回合刚登场，下回合才能移动或攻击。':' · 本回合已行动。');
  else if(mine&&t.id<2){const skill=t.id===0?'shield':'flame',cost=RULE[skill],able=picked.some(m=>m.kind===skill);buttons=cmd('play','移动',kind==='play',!!t.moved)+cmd(skill,t.skill+' '+cost,kind===skill,!able);hint=(t.moved?'已移动。':'')+(v.mana<cost?'星能不足，需要 '+cost+' 点。':!able?'范围内没有合法目标。':t.desc)}
  else if(mine)hint=t.moved?(picked.length?(charging(t)?'突进生效 · 本次主动攻击伤害 +1。':'已移动，还可攻击一次。红框内显示双方预计损血。'):'已移动，射程内暂无敌人。'):hint+(picked.length?' 可先移动再攻击。':' 暂无目标。');
  if(t.stealth)hint='隐匿中，敌方无法指定。'+hint;
  if(mine&&t.atk>0&&!t.used&&!t.hidden&&guards(v.grid,selected).length)hint='受到嘲讽，普攻只能选择相邻的玄岩犀。'+(t.moved?'':'可先移动脱离。');
  }}else if(moves.length===1)hint='本回合已无可用动作，可以结束回合。';
- $('detail').innerHTML=icon('star')+title;$('hint').textContent=hint;$('hint').dataset.normal=hint;$('commands').innerHTML=buttons+(selected<0&&!pre&&!cpu&&!over?cmd('readCard','看牌'):'');$('record').innerHTML=icon('log')+'对战记录';$('log').innerHTML=G.log.slice(0,30).map(([side,t])=>'<p class="'+team(side)+'">'+t+'</p>').join('')||'<p>先手先布阵，确认后公开位置。</p>';$('log').scrollTop=0;
+  if(kind==='play'&&picked.some(m=>m.kind==='swap'))hint='点 ⇄ 换位，双方均消耗移动机会。'+hint;
+ }
+ $('detail').innerHTML=icon('star')+title;$('hint').textContent=hint;$('hint').dataset.normal=hint;$('commands').innerHTML=buttons+(selected<0&&selected!==-1-BONUS_UID&&!pre&&!cpu&&!over?cmd('readCard','看牌'):'');$('record').innerHTML=icon('log')+'对战记录';$('log').innerHTML=G.log.slice(0,30).map(([side,t])=>'<p class="'+team(side)+'">'+t+'</p>').join('')||'<p>先手先布阵，确认后公开位置。</p>';$('log').scrollTop=0;
+ if(watch){$('end').disabled=true;$('end').textContent=over?'观战 · 本局结束':'观战中';return}
  $('end').disabled=over?!!net&&(!net.connected||net.pending||net.again[net.s]):cpu||pre&&spot===null;$('end').textContent=over?(net?.again[net.s]?'等待好友同意':'再来一局'):net&&cpu?turnLabel():pre?spot===null?'请放置君主':'确认布阵':cpu?'对手行动中':'结束回合';
 }
 function curtain(){$('fx').replaceChildren();document.querySelectorAll('.float').forEach(x=>x.remove());clearPick();for(const name of ['board','tray','log','commands','seats','detail','hint','turn','end'])$(name).replaceChildren();$('modal').classList.add('shade');popup('交给'+sideName(G.side)+'玩家','<p>上位玩家的手牌已隐藏。请接手后再继续。</p>',[['准备好了',()=>{$('modal').classList.remove('shade');$('modal').replaceChildren();render()}]],true)}
@@ -495,10 +532,14 @@ async function perform(m,next){
   if(spell.id===12)words(q,'#aeffb0','春泉 +'+healing(b));
   else {shot(q,dest,spell.palette[0]);words(q,'#bceeff','击退');animateA(at(j).querySelector('.beast'),[{transform:'none'},{transform:'translate('+(dest.x-q.x)+'px,'+(dest.y-q.y)+'px)'}],265)}
   await waitMs(265);
- }else if(k==='move'){const icon=at(i).querySelector('.beast');at(i).style.zIndex=4;animateA(icon,[{transform:'none'},{transform:'translate('+(q.x-p.x)+'px,'+(q.y-p.y)+'px)'}],210);tone(200,370,.19);await waitMs(185);pulse(q,c)}
+ }else if(k==='move'||k==='swap'){
+  const slide=(x,dx,dy)=>{const cell=at(x);cell.style.zIndex=4;animateA(cell.querySelector('.beast,.backmark')||cell,[{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px)'}],245)};
+  slide(i,q.x-p.x,q.y-p.y);if(k==='swap'){slide(j,p.x-q.x,p.y-q.y);words(q,'#ffe2a3','换位')}
+  tone(200,370,.19);await waitMs(230);pulse(q,c);
+ }else if(k==='boost'){pulse(q,'#ffe2a3');words(q,'#ffe2a3','星能 +1');chord([392,523,784]);await waitMs(300)}
  else if(k==='flame'){words(p,'#ffc385','焰击');shot(p,q,'#ff8545');tone(240,62,.28,.08,'triangle');await waitMs(135);elemental(2,q);impact(j,b,flameDamage(b));if(!G.grid[j])at(j).style.opacity='0';await waitMs(310)}
  else if(k==='shield'){shot(p,q,'#c6f4ff');pulse(q,'#d8f6ff');words(q,'#d9ffff','星盾');chord([440,660,880]);await waitMs(250)}
- else {const hidden=k==='cover',unit=G.grid[j];pulse(q,hidden?'#d09bff':unit.palette[0]);if(!hidden)elemental(unit.id,q);words(q,hidden?'#eedbff':'#ffe0a2',hidden?'暗置':k==='flip'?'翻牌 · '+unit.name:unit.name);chord(hidden?[196,293]:[392,587,784]);if(k==='flip')animateA(at(j),[{transform:'rotateY(0)'},{transform:'rotateY(90deg)'}],170);await waitMs(160);const heal=G.players[s].leader.hp-life;if(heal>0){const lp=center(leaderAt(G.grid,s));words(lp,'#aeffb0','+'+heal);pulse(lp,'#8effb4')}}
+ else {const hidden=k==='cover',unit=G.grid[j];pulse(q,hidden?'#d09bff':unit.palette[0]);if(!hidden)elemental(unit.id,q);words(q,hidden?'#eedbff':'#ffe0a2',hidden?'暗置':k==='flip'?'−1 星能 · '+unit.name:unit.name);chord(hidden?[196,293]:[392,587,784]);if(k==='flip')animateA(at(j),[{transform:'rotateY(0)'},{transform:'rotateY(90deg)'}],170);await waitMs(160);const heal=G.players[s].leader.hp-life;if(heal>0){const lp=center(leaderAt(G.grid,s));words(lp,'#aeffb0','+'+heal);pulse(lp,'#8effb4')}}
  }
  if(k==='attack'||k==='flame')for(const [side,old] of beforeHp.entries()){
   const gain=G.players[side].leader.hp-old,where=leaderAt(G.grid,side);
@@ -506,7 +547,7 @@ async function perform(m,next){
  }
  if(seq===epoch){const changes=G.log.slice(0,G.log.length-oldLog).filter(([,text])=>legends.some(([name])=>text.startsWith(name+' · ')&&text.includes('「')));
  if(changes.length){const labels=changes.reverse().map(([,text])=>text.split('「')[1].split('」')[0]);banner([...new Set(labels)].join(' · '),'#b6fff2');await waitMs(340)}}
- }finally{if(seq===epoch){lockFx(false);if(preview){clearPick();render()}else transition(k==='end',k==='move'&&(!net||net.s===s)?j:null);if(['cover','play','flip','move'].includes(k))at(j)?.classList.add('arrive')}}
+ }finally{if(seq===epoch){lockFx(false);if(preview){clearPick();render()}else transition(k==='end',['move','swap','flip'].includes(k)&&(!net||net.s===s)?j:null);if(['cover','play','flip','move'].includes(k))at(j)?.classList.add('arrive')}}
 }
 function home(){if(net)leaveRoom();clearTimeout(timer);epoch++;preview=false;lockFx(false);$('modal').close();$('fx').replaceChildren();document.body.classList.add('home');$('lobby').hidden=false;$('menuSound').textContent=soundOn?'音效开':'音效关';$('solo').focus({preventScroll:true})}
 function launch(mode){document.body.classList.remove('home');$('lobby').hidden=true;window.scrollTo(0,0);start(mode);chord([220,330,440,659]);[...$('tray').children].forEach((el,i)=>animateA(el,[{transform:'translateY(70px) rotate(8deg)',opacity:0},{opacity:1,transform:'translateY(0)'}],280+70*i))}
@@ -522,22 +563,22 @@ function aiTurn(){if(playing||preview||!bot())return;if($('album').open||$('moda
 function pick(i){if(waiting()||playing||preview||bot()||G.phase==='over'||$('modal').open)return;
  if(G.phase==='setup'){if(i===LEADER_CARD){selected=LEADER_CARD;render();return}if(i<0){const id=-1-i;if(swaps.includes(id))swaps=swaps.filter(x=>x!==id);else if(swaps.length<3)swaps.push(id);else{$('hint').textContent='最多换 3 张。再点已选牌可以取消。';return}}else if(selected===LEADER_CARD&&emptyCell(G.grid,i)){spot=i;selected=null}else if(i===spot){spot=null;selected=LEADER_CARD}render();return}
  if(i>=0&&$('board').children[i]?.classList.contains('cutOff')){$('hint').textContent='召唤路线被敌方挡住。可先移动君主或清除阻挡。';return}
- const match=actions(sight(G.side)).find(m=>m.from===selected&&m.to===i&&(m.kind===kind||kind==='play'&&['attack','move','cast'].includes(m.kind)));
+ const match=actions(sight(G.side)).find(m=>m.from===selected&&m.to===i&&(m.kind===kind||kind==='play'&&['attack','move','swap','cast','boost'].includes(m.kind)));
  if(match){perform(match);return}
  selected=i===selected||i>=0&&!G.grid[i]?null:i;kind='play';chime(355);render();
 }
-function chooseCmd(c){if(waiting())return;if(c==='readCard'&&selected<0){showBook(card(-1-selected).id);return}if(playing||preview||!c||bot()||$('modal').open)return;if(c==='frostKing'||c==='emberKing'){if(chooseLord(G.side,c==='emberKing'?1:0)){selected=spot===null?LEADER_CARD:null;render();chime(526)}return}if(c==='reset')swaps=[];else if(c==='flip'){perform(actions(sight(G.side)).find(m=>m.kind==='flip'&&m.from===selected));return}else kind=c;render()}
-function closeTurn(){if(net&&G.phase==='over')return rematch();if(waiting()||playing||preview||bot()||$('modal').open)return;if(G.phase==='setup')return lockSetup();if(G.phase==='over')return start(G.mode,1-G.first);
+function chooseCmd(c){if(waiting())return;if(c==='readCard'&&selected<0){showBook(card(-1-selected).id);return}if(playing||preview||!c||bot()||$('modal').open)return;if(c==='frostKing'||c==='emberKing'){if(chooseLord(G.side,c==='emberKing'?1:0)){selected=spot===null?LEADER_CARD:null;render();chime(526)}return}if(c==='reset')swaps=[];else if(c==='flip'||c==='boost'){perform(actions(sight(G.side)).find(m=>m.kind===c&&m.from===selected));return}else kind=c;render()}
+function closeTurn(){if(net?.spectating)return;if(net&&G.phase==='over')return rematch();if(waiting()||playing||preview||bot()||$('modal').open)return;if(G.phase==='setup')return lockSetup();if(G.phase==='over')return start(G.mode,1-G.first);
  const v=sight(G.side),list=actions(v),end=list.find(x=>x.kind==='end');const lethal=list.some(m=>m.kind==='attack'&&v.grid[m.to].id<2&&damage(v.grid[m.from],v.grid[m.to],true)>=v.grid[m.to].hp);
  if(lethal&&!quiet)popup('可以击败敌方君主','<p>已有直接制胜的攻击。确定要结束回合吗？</p>',[['继续行动'],['结束回合',()=>perform(end)],['本局不再提示并结束',()=>{quiet=true;perform(end)}]]);else perform(end)
 }
-function resultName(){return G.winner===2?'双方平局':G.mode==='local'?sideName(G.winner)+'获胜':G.winner===viewer()?'胜利':'惜败'}
+function resultName(){if(net?.spectating)return G.winner===2?'平局':sideName(G.winner)+'获胜';return G.winner===2?'双方平局':G.mode==='local'?sideName(G.winner)+'获胜':G.winner===viewer()?'胜利':'惜败'}
 function finish(){if(net)return onlineResult();clearTimeout(timer);chord(G.winner===0?[261,392,523,659,784]:[330,294,220]);popup(resultName(),(G.winner===2?'':'<div class="medal">'+lord(G.players[G.winner].leader.id,'victor')+'</div>')+'<p>第 '+G.round+' 轮 · 蓝方 '+G.players[0].leader.hp+' / 赤方 '+G.players[1].leader.hp+'</p><p>'+G.log[0][1]+'</p>',[['再来一局 · 交换先手',()=>start(G.mode,1-G.first)],['查看战场'],['新对局',newGame]])}
 function start(mode,first,seed){epoch++;clearTimeout(timer);preview=false;lockFx(false);$('fx').replaceChildren();document.querySelectorAll('.float').forEach(x=>x.remove());$('modal').close();$('modal').replaceChildren();G=fresh(mode,seed,first);if(mode==='ai'&&G.side===1)botSetup(1);quiet=false;clearPick();render()}
 function newGame(){if(net)return roomMenu();const items=[['人机对战',()=>start('ai')],['同屏双人',()=>start('local')]];if(G.phase==='battle')items.push(['认输',()=>popup('确认认输？','<p>本局将直接结束。</p>',[['取消'],['确认认输',()=>{note(sideName(viewer())+'认输');conclude(1-viewer());transition(false)}]])]);items.push(['返回主菜单',home],['返回棋盘']);popup('新对局','<p>选择模式会放弃当前进度，重新发牌并抽取先手。</p>',items)}
 $('journal').innerHTML=icon('log')+'战报';$('journal').onclick=()=>popup('对战记录','<p class="statline">第 '+G.round+' 轮 · '+sideName(G.first)+'先手'+(G.phase==='over'&&!net?' · 种子 '+G.seed:'')+'</p>'+G.log.map(([s,t])=>'<p>'+t+'</p>').join(''),[['返回棋盘']]);
 $('guide').innerHTML=icon('book')+'玩法';$('restart').innerHTML=icon('reset')+'新对局';audioLabel();
-$('guide').onclick=()=>popup('星契棋阵 · 全域布阵','<p><b>开局</b>　先点霜狼王或烬龙王选择君主。最左侧是独立的君主起始牌（0 攻、20 血）。先手先放，点选或拖到全盘任意空格。确认后落点公开，后手不能重叠。人机对战中电脑使用另一名君主。其余 5 张手牌可换 0～3 张。击倒敌方君主即胜。</p><p><b>① 走位</b>　点君主，再点相邻空格移动。明置、暗置都从当前君主出发，上下左右两步内选空格。可以穿过友军，敌方君主、英雄和盖牌都会挡路。斜向只要一条路线畅通即可。选中君主后悬停目标格可预览。</p><p><b>② 出牌</b>　点手牌选明置或暗置，再点亮格或拖牌。有登场技能的英雄触发相应效果，普通英雄，当回合休整，不能移动或攻击。速攻英雄明置可立即行动。实心菱形表示可用，单位每回合可移动一格后再攻击一次，也可以直接攻击。攻击后结束该单位行动。君主 0 攻不普攻，移动后仍可施放专属技能。冰牙狼先移动再攻击触发突进，伤害 +1。</p><p><b>交锋</b>　近战双方同时按对方攻击力掉血。暮星鸮隔一空格直线远射时不受还击，贴身攻击仍为近战。守方阵亡仍还击，0 攻不会造成伤害。坚甲和星盾分别结算。伏击先结算，若攻击者已倒下则取消交锋。</p><p><b>特性与专属技能</b>　特性是通用规则，专属技能按卡面时机结算。登场技能仅在明置或主动翻开时生效，受击揭牌不会触发。盖牌被打死照常结算亡语。隐匿和盖牌不同：隐匿单位明置可见，但在主动攻击或下个己方回合开始前不能被敌方指定。</p><p><b>③ 试探</b>　每方最多 2 张暗牌。下回合可主动翻开，消耗行动并触发登场。被攻击揭牌不触发普通登场，流火狐会先伏击 1 点。暗牌挡住远射。</p><p><b>烬龙王 · 焰击</b>　花 3 星能，对横纵合计两步以内的明置敌方英雄造成 2 点伤害。坚甲与星盾各减 1；不触发还击。不能打君主或暗牌。两种君主技用完都结束君主行动。</p><p><b>霜狼王 · 星盾</b>　君主消耗本回合剩余行动和 2 星能，选自己或正交相邻的明置友军，抵消下次交锋或焰击伤害中的 1 点。下回合开始失效，不挡伏击或星蚀。</p><p><b>全域布阵</b>　组牌选择「连携」即可试新英雄。明置在场才会响应回合、召唤或阵亡事件。回合结束先结算夜哨，换手后刷新行动和星盾，再结算朝露。敌方召唤只算从手牌明置，主动翻开仍能触发登场。击退不是主动移动。受伤必须实际掉血并存活。</p><p><b>组牌</b>　主菜单分别编辑蓝赤双方的 24 张牌，同名最多 3 张。人机时赤方为电脑。玄岩犀会限制相邻敌人普攻；烛灵猫阵亡时治疗君主。法术从手牌直接点选亮格施放，不占棋格，不能暗置。春泉为受伤友方恢复至多 3 血；逐风沿君主所在行列把敌方英雄推向外侧空格。</p><p><b>轮次</b>　双方各行动一次算一轮，星能每轮回满，从 2 增至 7。第二轮起抽 1 张，满 6 张跳过。第 11 轮起星蚀同时扣 1、2、3… 生命。同时阵亡比较其他星兽剩余生命总和，相同则平局。</p>',[['返回棋盘']]);
+$('guide').onclick=()=>popup('星契棋阵 · 全域布阵','<p><b>开局</b>　先点霜狼王或烬龙王选择君主。最左侧是独立的君主起始牌（0 攻、20 血）。先手先放，点选或拖到全盘任意空格。确认后落点公开，后手不能重叠。人机对战中电脑使用另一名君主。其余 5 张手牌可换 0～3 张。击倒敌方君主即胜。</p><p><b>① 走位</b>　点单位，再点相邻空格移动；点相邻的 ⇄ 友军换位，双方都须有移动机会且都会消耗移动，君主、盖牌也可参与。明置、暗置都从当前君主出发，上下左右两步内选空格。可以穿过友军，敌方君主、英雄和盖牌都会挡路。斜向只要一条路线畅通即可。选中君主后悬停目标格可预览。</p><p><b>② 出牌</b>　点手牌选明置或暗置，再点亮格或拖牌。有登场技能的英雄触发相应效果，普通英雄，当回合休整，不能移动或攻击。速攻英雄明置可立即行动。实心菱形表示可用，单位每回合可移动一格后再攻击一次，也可以直接攻击。攻击后结束该单位行动。君主 0 攻不普攻，移动后仍可施放专属技能。冰牙狼先移动再攻击触发突进，伤害 +1。</p><p><b>交锋</b>　近战双方同时按对方攻击力掉血。暮星鸮隔一空格直线远射时不受还击，贴身攻击仍为近战。守方阵亡仍还击，0 攻不会造成伤害。坚甲和星盾分别结算。伏击先结算，若攻击者已倒下则取消交锋。</p><p><b>特性与专属技能</b>　特性是通用规则，专属技能按卡面时机结算。登场技能仅在明置或主动翻开时生效，受击揭牌不会触发。盖牌被打死照常结算亡语。隐匿和盖牌不同：隐匿单位明置可见，但在主动攻击或下个己方回合开始前不能被敌方指定。</p><p><b>③ 试探</b>　每方最多 2 张暗牌。盖下当回合休整。之后可移动，不能直接攻击。花 1 星能主动揭牌，触发登场，仍可攻击。被攻击揭牌不触发普通登场，流火狐会先伏击 1 点。暗牌挡住远射。</p><p><b>烬龙王 · 焰击</b>　花 3 星能，对横纵合计两步以内的明置敌方英雄造成 2 点伤害。坚甲与星盾各减 1；不触发还击。不能打君主或暗牌。两种君主技用完都结束君主行动。</p><p><b>霜狼王 · 星盾</b>　君主消耗本回合剩余行动和 2 星能，选自己或正交相邻的明置友军，抵消下次交锋或焰击伤害中的 1 点。下回合开始失效，不挡伏击或星蚀。</p><p><b>全域布阵</b>　组牌选择「连携」即可试新英雄。明置在场才会响应回合、召唤或阵亡事件。回合结束先结算夜哨，换手后刷新行动和星盾，再结算朝露。敌方召唤只算从手牌明置，主动翻开仍能触发登场。击退不是主动移动。受伤必须实际掉血并存活。</p><p><b>组牌</b>　主菜单分别编辑蓝赤双方的 24 张牌，同名最多 3 张。人机时赤方为电脑。玄岩犀会限制相邻敌人普攻；烛灵猫阵亡时治疗君主。法术从手牌直接点选亮格施放，不占棋格，不能暗置。春泉为受伤友方恢复至多 3 血；逐风沿君主所在行列把敌方英雄推向外侧空格。</p><p><b>轮次</b>　双方各行动一次算一轮，双方君主落位后，双方各从 1 星能开始，每轮初始星能加 1，最多 10。余量和临时加成不继承。后手额外获得一张可保留的 0 费星能牌，本回合 +1 星能。第二轮起抽 1 张，满 6 张跳过。第 11 轮起星蚀同时扣 1、2、3… 生命。同时阵亡比较其他星兽剩余生命总和，相同则平局。</p>',[['返回棋盘']]);
 $('restart').onclick=newGame;$('sound').onclick=()=>{soundOn=!soundOn;audioLabel();chime(465)};$('end').onclick=closeTurn;
 $('commands').onclick=e=>chooseCmd(e.target.closest('button')?.dataset.cmd);
 for(const id of ['board','tray'])$(id).onclick=e=>{if(ignoreClick)return;const b=e.target.closest('[data-pos]');if(b)pick(+b.dataset.pos)};
@@ -613,4 +654,4 @@ forge.onclick=e=>{
  const key=Object.keys(b.dataset)[0];if(key)forge.querySelector('[data-'+key+'="'+b.dataset[key]+'"]')?.focus({preventScroll:true});
 };
 home();
-</script><script src="room.js"></script></body></html>
+</script><script src="room.js?v=112"></script></body></html>
